@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W47 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W47
+  date: 2026-11-23
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-11-17 – 2026-11-23 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-23">2026-11-17 – 11-23</time>
+      <h1 class="article__title">語音技術週報 W47</h1>
+
+      <div class="wr">
+      <!DOCTYPE html>
+      <html lang="zh-Hant">
+      <head>
+      <meta charset="UTF-8">
+      </head>
+      <body>
+      <div class="page">
+      <div class="wr-summary">
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>Microsoft 在 Ignite 發表 MAI Realtime 1</strong>：微軟首款 speech-to-speech 模型，全雙工語音對話，定價 $0.01/音訊分鐘，相容 OpenAI Realtime API，目前為限量預覽。</li>
+      <li><strong>Reson8 開放 Rumble-2-Flash 權重</strong>：0.5B 參數的 ASR 模型以 Apache 2.0 釋出，支援 40+ 語言，基於 Qwen3-ASR 架構蒸餾而成，在 AppTek 通話中心基準達 7.86% WER。</li>
+      <li><strong>Bland 發布 Tofu-1 全雙工語音模型預覽</strong>：專為嘈雜電話環境設計的 speech-to-speech 模型，可在通話中即時調整回應，企業限量預覽中。</li>
+      <li><strong>Together AI 上線 Qwen3 TTS 即時語音合成</strong>：在其 serverless 平台提供 Qwen3-TTS-12Hz-1.7B 即時 TTS 服務，首段音訊延遲最低約 97ms。</li>
+      <li><strong>多篇 LLM-based ASR 論文</strong>：包括 SLAM-ASR 注意力機制可解釋性分析、語音與非語言聲音聯合辨識（Xing-Audio-NVVASR）等新研究。</li>
+      </ol>
+      </div>
+      <div class="wr-topic">
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Reson8 開放 Rumble-2-Flash ASR 模型權重</h4>
+      <p><strong>來源：</strong>Reson8 / Hugging Face（2026-11-18）</p>
+      <p>Reson8 以 Apache 2.0 授權釋出 Rumble-2-Flash，一款 0.5B 參數的開源 ASR 模型。該模型基於 Qwen3-ASR 架構，由其更大的 Rumble-2 生產模型蒸餾而成，支援 40+ 語言與自動語言偵測。在 AppTek 通話中心基準上報告 7.86% WER，接近 NVIDIA 30B Nemotron 3.5 Transcribe 的 7.78%。不含 diarization 與 end-of-turn detection，這些功能保留在 Rumble-2 中。數據為廠商自報，尚待獨立驗證。</p>
+      <p><a href="https://huggingface.co/Reson8/Rumble-2-Flash">Hugging Face 模型頁</a> · <a href="https://www.neowin.net/news/reson8-outs-rumble-2-flash-ai-speech-model-as-free-download-promises-speed-despite-accuracy/">Neowin 報導</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>AssemblyAI STT-3.7-Realtime-Agent 模型上線</h4>
+      <p><strong>來源：</strong>AssemblyAI（2026-11 月）</p>
+      <p>AssemblyAI 推出 STT-3.7-Realtime-Agent，定位為語音代理（voice agent）專用的串流 ASR 模型，支援 32 語言與自動語言偵測，定價 $0.45/小時。端點偵測（endpointing）透過終端標點符號加靜音時長判斷，非 confidence score 機制。需 livekit-agents 1.8.12+ 使用。</p>
+      <p><a href="https://www.assemblyai.com/products/streaming-speech-to-text">AssemblyAI 產品頁</a> · <a href="https://docs.livekit.io/agents/models/stt/assemblyai">LiveKit 整合文件</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-scroll">
+      <table class="wr-table">
+      <thead>
+      <tr><th>模型</th><th>開發者</th><th>特點</th><th>授權</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Rumble-2-Flash</td>
+      <td>Reson8</td>
+      <td>0.5B 參數、40+ 語言、自動語言偵測、Qwen3-ASR 架構蒸餾</td>
+      <td>Apache 2.0</td>
+      </tr>
+      <tr>
+      <td>STT-3.7-Realtime-Agent</td>
+      <td>AssemblyAI</td>
+      <td>語音代理專用串流 ASR、32 語言、$0.45/hr</td>
+      <td>商用 API</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>Induction Head Origins of SLAM-ASR Speech Recognition Models</h4>
+      <p><strong>來源：</strong>arXiv:2611.24721（2026-11-18）</p>
+      <p>本文探討為何將語音編碼器的小型映射層接入凍結語言模型即可實現語音辨識。研究發現，負責複製重複文字的 induction head 注意力機制同時也將語音嵌入映射到轉錄 token，為 SLAM-ASR 的運作提供了可解釋性分析。</p>
+      <p><a href="https://arxiv.org/abs/2611.24721">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Learning from Distribution: Rethinking One-Hot Supervision for ASR and QA in Speech Language Models</h4>
+      <p><strong>來源：</strong>arXiv:2611.20436（2026-11-16）</p>
+      <p>研究發現在語音語言模型中，純 ASR 訓練會嚴重限制口語問答（spoken QA）能力，但純 QA 訓練卻能維持合理的 ASR 表現。提出重新思考 one-hot supervision 的訓練策略，對多任務語音模型設計有啟示。</p>
+      <p><a href="https://arxiv.org/abs/2611.20436">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Xing-Audio-NVVASR: Scaling and Refining Supervision for Joint Recognition of Speech and Non-Verbal Vocalizations</h4>
+      <p><strong>來源：</strong>arXiv:2611.26000（2026-11-19）</p>
+      <p>端到端辨識器同時處理語音與非語言聲音（如笑聲、咳嗽等 6 類），訓練語料約 80 萬筆。作者計畫釋出模型權重、推論程式碼與評估基準。在語音辨識中加入非語言聲音標註，對客服、會議記錄等場景有實用價值。</p>
+      <p><a href="https://arxiv.org/abs/2611.26000">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards</h4>
+      <p><strong>來源：</strong>arXiv:2611.19136（2026-11-14）</p>
+      <p>以強化學習後訓練串流式 LLM-based ASR，同時使用 Speaker-Attributed WER 獎勵與 turn-level onset-delay 獎勵。結果顯示辨識品質與串流反應速度可以同步提升，適用於近場穿戴者與遠場對話者的多說話者場景。</p>
+      <p><a href="https://arxiv.org/abs/2611.19136">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Sada-ASR: A Production Multidialectal Arabic Speech Recognition System</h4>
+      <p><strong>來源：</strong>arXiv:2611.19512（2026-11-14）</p>
+      <p>面向語音代理的多方言阿拉伯語生產級 ASR 系統，在 6 個公開測試集上平均 WER 17.17%。同步釋出 20 小時測試子集與評分程式碼。</p>
+      <p><a href="https://arxiv.org/abs/2611.19512">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="wr-none">本週無重大產品發布。</p>
+      <h3>模型</h3>
+      <p class="wr-none">本週無新模型發布。近期值得關注的 Audio LLM 包括 NVIDIA Nemotron 3 Nano Omni（支援視訊/音訊/影像/文字多模態）與阿里巴巴 Qwen-Audio 3.1 Realtime Plus（9 月發布，262K context window）。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>A Speech-LLM Framework for Enrollment-Free Wake-Word-Guided Target-Speaker Recognition</h4>
+      <p><strong>來源：</strong>arXiv:2611.19844（2026-11-15）</p>
+      <p>提出以喚醒詞文字作為線索的 Speech-LLM 框架，無需註冊語音即可辨識目標說話者。LLM 同時處理指令轉錄與非目標說話者拒絕，適用於噪音環境中的人機互動。</p>
+      <p><a href="https://arxiv.org/abs/2611.19844">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Improving Large Audio-Language Model Embedding Baselines for Instruction-Aware Speech Retrieval</h4>
+      <p><strong>來源：</strong>arXiv:2611.09122（2026-11-06）</p>
+      <p>改進基於大型音訊語言模型的嵌入基線，發現不同檢索需求適合使用不同音訊編碼器層的隱藏狀態。最佳模型在 Recall@50 達 62.92%，大幅超越先前最強基線 45.15%。</p>
+      <p><a href="https://arxiv.org/abs/2611.09122">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Microsoft 在 Ignite 發表 MAI Realtime 1 語音對話模型</h4>
+      <p><strong>來源：</strong>Microsoft（2026-11-17，Ignite 大會）</p>
+      <p>微軟首款 speech-to-speech 模型，直接以音訊輸入產生音訊輸出，跳過傳統 STT→LLM→TTS 串接。支援全雙工對話（interruption handling、turn-taking），可透過 prompt 調整語調。定價 $0.01/音訊分鐘，reasoning 另計（約 $1/M input tokens, $5/M output tokens）。相容 OpenAI Realtime API。在 Big Bench Audio 語音推理子集報告 98.9%（vs GPT-Realtime-2.1 High 95.8%）。目前為 MAI Labs 試用 + Microsoft Foundry 限量預覽，尚未公布 GA 日期與支援語言清單。</p>
+      <p><a href="https://labs.ai.azure.com/innovations/mai-voice-1/">MAI Labs 頁面</a> · <a href="https://scalevise.com/resources/microsoft-mai-realtime-1-pricing-preview-gpt-realtime-claims/">Scalevise 分析</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Bland 發布 Tofu-1 全雙工語音模型研究預覽</h4>
+      <p><strong>來源：</strong>Bland AI（2026-11-15）</p>
+      <p>Tofu-1 是針對嘈雜電話環境設計的全雙工 speech-to-speech 模型，直接處理音訊而非經過 STT/LLM/TTS 串接。聲稱可在背景電視、道路噪音等環境中分離來電者語音，並在通話中即時調整回應。企業限量預覽中，預計一月開放。未公布模型大小、基準測試與定價。自報超過 92% 的人無法辨別 Tofu-1 與真人。</p>
+      <p><a href="https://www.bland.ai/speech">Bland Speech 頁面</a> · <a href="https://www.marktechpost.com/2026/11/15/bland-tofu-1-full-duplex-speech-to-speech-model/">MarkTechPost 報導</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Together AI 上線 Qwen3 TTS 即時語音合成服務</h4>
+      <p><strong>來源：</strong>Together AI（約 2026-11-20）</p>
+      <p>Together AI 在其 serverless 推論平台上提供 Qwen3-TTS-12Hz-1.7B 即時 TTS 服務，定價 $20/百萬字元。支援 WebSocket 雙向串流，廣告首段音訊延遲約 97ms。搭配其 ASR 與 LLM 推論，可在單一平台組建完整語音代理管線。</p>
+      <p><a href="https://www.together.ai/models/qwen3-tts-12hz-1-7b">Together AI 模型頁</a> · <a href="https://www.together.ai/blog/the-fastest-inference-for-realtime-voice-ai-agents">Together AI Blog</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-scroll">
+      <table class="wr-table">
+      <thead>
+      <tr><th>模型</th><th>開發者</th><th>特點</th><th>狀態</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>MAI Realtime 1</td>
+      <td>Microsoft</td>
+      <td>全雙工 S2S、reasoning 可選、$0.01/min、OpenAI Realtime API 相容</td>
+      <td>限量預覽</td>
+      </tr>
+      <tr>
+      <td>Tofu-1</td>
+      <td>Bland</td>
+      <td>全雙工 S2S、電話噪音環境、即時回應調整</td>
+      <td>企業預覽</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <h3>論文</h3>
+      <p class="wr-none">本週無新 S2S 論文。近期相關研究包括 KAME 串接架構（S2S + 後端 LLM 知識補充）與全雙工串流用戶轉錄（arXiv:2609.15759）。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>4. Turn Detection & Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Microsoft MAI Realtime 1 內建 turn-taking 與 interruption handling</h4>
+      <p><strong>來源：</strong>Microsoft Ignite（2026-11-17）</p>
+      <p>MAI Realtime 1 內建對話輪替偵測，可處理打斷、快速確認與等待對方說完等對話場景。具體的端點偵測機制未公開技術細節。</p>
+      <p><a href="https://labs.ai.azure.com/innovations/mai-voice-1/">MAI Labs</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Twilio Conversation Relay 新增 smart turn detection</h4>
+      <p><strong>來源：</strong>Twilio（2026-11 月）</p>
+      <p>Twilio 為 Conversation Relay 與 Agent Connect 新增語音 AI 功能，包括智慧輪替偵測（smart turn detection）與語音轉文字容錯（STT failover）機制。</p>
+      </div>
+      <h3>模型</h3>
+      <p class="wr-none">本週無新開源 turn detection 模型發布。上期介紹的 turn-1-mini（5.3M 參數、Apache 2.0、TurnBench 第一）仍為最新開源選項。</p>
+      <h3>論文</h3>
+      <p class="wr-none">本週無新論文。近期重要研究包括：SpeakerTurn（arXiv:2610.39828，多說話者目標說話者語義輪替偵測）、Multilingual End-of-Turn Detection using Frozen Speech Encoders（arXiv:2610.39755）、以及 Hierarchical End-of-Turn Model（arXiv:2603.13379，multi-class frame-level F1 82%、backchannel F1 70.6%）。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>5. 語音相關公開資料集</h2>
+      <p class="wr-none">本週無新語音資料集發布。</p>
+      <p>近期值得關注的資料集：</p>
+      <div class="wr-scroll">
+      <table class="wr-table">
+      <thead>
+      <tr><th>資料集</th><th>開發者</th><th>規模</th><th>語言</th><th>授權</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Granary v2（10 月發布）</td>
+      <td>NVIDIA</td>
+      <td>463,062 小時（manifest）、16 語料來源</td>
+      <td>48 語言</td>
+      <td>CC BY-SA 4.0（manifest）</td>
+      </tr>
+      <tr>
+      <td>Sada-ASR 測試集（本週附帶釋出）</td>
+      <td>arXiv:2611.19512 作者</td>
+      <td>20 小時</td>
+      <td>多方言阿拉伯語</td>
+      <td>隨論文釋出</td>
+      </tr>
+      </tbody>
+      </table>
+      </div>
+      <p><a href="https://huggingface.co/datasets/nvidia/granary-v2">Granary v2 Hugging Face</a> · <a href="https://research.nvidia.com/labs/nemotron/Granary-v2/">NVIDIA Granary v2 專頁</a></p>
+      </div>
+      </div>
+      </body>
+      </html>
+      </div>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
