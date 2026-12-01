@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W48 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W48
+  date: 2026-11-30
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-11-24 – 2026-11-30 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-30">2026-11-24 – 11-30</time>
+      <h1 class="article__title">語音技術週報 W48</h1>
+
+      <div class="wr">
+      <!DOCTYPE html>
+      <html lang="zh-Hant">
+      <head>
+      <meta charset="UTF-8">
+      </head>
+      <body>
+      <div class="page">
+      <div class="wr-summary">
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>DeepL 推出 Aure v2 即時翻譯模型</strong>：11/26 上線，支援英/德/法/西/日/韓，內部測試中位翻譯延遲較前代降低約 50%，已向 DeepL Voice 客戶開放。</li>
+      <li><strong>語音 AI 產業整合加速</strong>：Five9 以 $3.25 億現金完成收購 Level AI（11/24），Automation Anywhere 同日完成收購 Boost.ai，語音 AI 在客服/企業自動化領域的併購持續升溫。</li>
+      <li><strong>Pipecat 1.17 新增原生 SIP 傳輸</strong>：語音機器人框架 Pipecat 加入 SIP transport，語音 bot 可直接註冊 SIP 帳號接打電話，降低語音代理部署門檻。</li>
+      <li><strong>FunASR 1.4.29 修正版釋出</strong>：改善 SenseVoice 事件去重邏輯（跨文字片段保持一致），FunASR 在中文開源 ASR 生態系中持續活躍更新。</li>
+      <li><strong>新論文：Speech LLM 能否判斷音訊證據不足？</strong>（arXiv:2611.29393）發現 Qwen2-Audio 對大部分無法回答的語音問題仍會編造答案，而 ASR 串接方案表現明顯更好，對 Audio LLM 的可靠性評估有重要啟示。</li>
+      </ol>
+      </div>
+      <div class="wr-topic">
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Devnagri AI 推出 Blackbird ASR 多語言企業語音方案</h4>
+      <p><strong>來源：</strong>Devnagri AI（2026-11-25）</p>
+      <p>Devnagri AI 發布 Blackbird ASR，定位為印度語言的企業級語音辨識產品，主要面向客服中心場景。支援多種印度語言，具體支援語言數與基準測試數據尚未公開。</p>
+      <p><a href="https://menafn.com/1112020350/Devnagri-AI-Advances-Multilingual-Enterprise-Voice-Technology-With-Blackbird-ASR">MENAFN 報導</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>FunASR 1.4.29 修正版釋出</h4>
+      <p><strong>來源：</strong>ModelScope / PyPI（2026-11-23）</p>
+      <p>FunASR 釋出 1.4.29 版本，修正 SenseVoice 事件去重（deduplication）在跨文字片段時的一致性問題。前一版 1.4.28 則改善了混合長度批次中 Whisper 前端的特徵長度保留。FunASR 在中文開源 ASR 工具鏈中持續活躍，Home Assistant 的 app-whisper 專案也在同週更新至 FunASR 1.4.27。</p>
+      <p><a href="https://github.com/modelscope/FunASR">FunASR GitHub</a> · <a href="https://pypi.org/project/funasr/">PyPI</a></p>
+      </div>
+      <h3>模型</h3>
+      <p class="none">本週無新 ASR 模型發布。上期介紹的 Reson8 Rumble-2-Flash（0.5B、Apache 2.0、40+ 語言）仍為最新開源選項；NVIDIA Nemotron 3.5 Transcribe 在 HF Open ASR Leaderboard 以 6.13% WER 領先。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>A Linguistic Evaluation of Transcription Errors Produced by an Automatic Speech Recognition System</h4>
+      <p><strong>來源：</strong>arXiv:2611.37415（2026-11-27）</p>
+      <p>對一套開源 ASR 系統辨識 13 位非標準英式口音男性說話者的轉錄錯誤進行語言學層面分析，超越傳統 WER 指標，探討錯誤的語言學分布與模式。對理解 ASR 在口音多樣性場景下的失敗模式有參考價值。</p>
+      <p><a href="https://arxiv.org/abs/2611.37415">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Acoustic Sensitive Language Model Perplexity for Automatic Speech Recognition</h4>
+      <p><strong>來源：</strong>arXiv:2611.35000（2026-11-24，Ciprian Chelba）</p>
+      <p>提出考量聲學模型互動的語言模型困惑度指標。傳統 LM perplexity 無法反映語言模型與特定聲學模型搭配時的實際效果，新指標可協助針對特定辨識器調整 LM 參數。</p>
+      <p><a href="https://arxiv.org/abs/2611.35000">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大產品發布。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新模型發布。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>Can Speech LLMs Recognize When Audio Evidence Is Insufficient? A Diagnostic Study and a Pre-Generation Probing Mitigation</h4>
+      <p><strong>來源：</strong>arXiv:2611.29393（2026-11-22）</p>
+      <p>診斷研究發現 Qwen2-Audio 對大部分無法回答的語音問題仍會編造答案（fabrication），而 ASR 串接方案在拒答判斷上表現明顯更好。作者提出 pre-generation probing 方法作為緩解策略。此研究對 Audio LLM 的可靠性評估與幻覺問題（hallucination）提供重要數據。</p>
+      <p><a href="https://arxiv.org/abs/2611.29393">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Multimodal Audio-Visual Speech Recognition in the Era of Large Language Models: A Comprehensive Review</h4>
+      <p><strong>來源：</strong>Springer Cognitive Computation（2026-11-27）</p>
+      <p>回顧如何將預訓練語言模型應用於音視覺語音辨識（audio-visual ASR）。介紹 UASR-LLM 等架構——將視覺模組插入凍結語音基礎模型的多層，再透過前饋適配器連接解碼器 LLM。涵蓋近年將 LLM 整合進多模態語音處理的主要方法與挑戰。</p>
+      <p><a href="https://link.springer.com/article/10.1007/s12559-026-10682-8">Springer</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>DeepL 推出 Aure v2 即時語音翻譯模型</h4>
+      <p><strong>來源：</strong>DeepL（2026-11-26）</p>
+      <p>DeepL 為其 DeepL Voice 客戶推出 Aure v2 即時翻譯模型，支援英語、德語、法語、西班牙語、日語、韓語。內部測試顯示中位翻譯延遲較前代降低約 50%。DeepL Voice 是面向會議與通話場景的即時語音翻譯服務，Aure v2 為其底層模型的重大更新。</p>
+      <p><a href="https://www.voiceaispace.com/news/voice-ai-news-2026-11-29-w48">Voice AI Space 週報</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Pipecat 1.17 新增原生 SIP 傳輸</h4>
+      <p><strong>來源：</strong>Daily / Pipecat（2026-11-22）</p>
+      <p>開源語音機器人框架 Pipecat 1.17 版新增原生 SIP transport，語音 bot 可直接註冊 SIP 帳號並接打電話，不再需要額外的電話閘道整合。對降低語音代理（voice agent）的部署門檻有實質幫助，尤其在企業客服場景。</p>
+      <p><a href="https://www.voiceaispace.com/news/voice-ai-news-2026-11-29-w48">Voice AI Space 週報</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>語音 AI 產業併購：Five9 收購 Level AI、Automation Anywhere 收購 Boost.ai</h4>
+      <p><strong>來源：</strong>多家媒體（2026-11-24）</p>
+      <p>Five9 以 $3.25 億現金完成收購 Level AI，強化其客服中心的 AI 分析能力。同日，Automation Anywhere 完成收購 Boost.ai，取得其在受監管產業（銀行、保險等）的對話式語音 AI 技術。兩筆交易顯示語音 AI 在企業客服領域的整合趨勢。</p>
+      <p><a href="https://www.voiceaispace.com/news/voice-ai-news-2026-11-29-w48">Voice AI Space 週報</a></p>
+      </div>
+      <h3>模型</h3>
+      <p class="none">本週無新 S2S 模型發布。上期的 Microsoft MAI Realtime 1（限量預覽）與 Bland Tofu-1（企業預覽）仍在逐步開放中。</p>
+      <h3>論文</h3>
+      <p class="none">本週無新 S2S 論文。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>4. Turn Detection & Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大動態。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新開源 turn detection 模型發布。</p>
+      <h3>論文</h3>
+      <p class="none">本週無新論文。近期重要研究仍為：FD-VAD（arXiv:2609.35791，ASR-free 語義端點偵測，TurnBench EOT Recall 0.853）、SpeakerTurn（arXiv:2610.39828，多說話者語義輪替偵測）、以及 Multilingual End-of-Turn Detection using Frozen Speech Encoders（arXiv:2610.39755）。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>5. 語音相關公開資料集</h2>
+      <p class="none">本週無新語音資料集發布。</p>
+      <p>近期值得關注的資料集：</p>
+      <table class="wr-table">
+      <thead>
+      <tr><th>資料集</th><th>開發者</th><th>規模</th><th>語言</th><th>授權</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Granary v2（10 月發布）</td>
+      <td>NVIDIA</td>
+      <td>463,062 小時（manifest）、16 語料來源</td>
+      <td>48 語言</td>
+      <td>CC BY-SA 4.0（manifest）</td>
+      </tr>
+      <tr>
+      <td>ELARSpeech（10 月發布）</td>
+      <td>arXiv:2610.19388 作者</td>
+      <td>30,000 小時</td>
+      <td>675 低資源語言</td>
+      <td>隨論文釋出（含 ASR/TTS 模型與資料建構 pipeline）</td>
+      </tr>
+      </tbody>
+      </table>
+      <p><a href="https://huggingface.co/datasets/nvidia/granary-v2">Granary v2 Hugging Face</a> · <a href="https://www.alphaxiv.org/abs/2610.19388">ELARSpeech 論文</a></p>
+      </div>
+      <h2>其他產業動態</h2>
+      <ul>
+      <li><strong>Telnyx 自建 GPU 託管 Gemma 4 31B</strong>（11/25）：Telnyx 開始在自有 GPU 上託管 Google 開源 Gemma 4 31B，作為其 Voice AI Assistants 的 LLM 後端，降低對外部 API 的依賴。</li>
+      <li><strong>ElevenLabs 傳尋求 $330 億估值融資</strong>（11/26，SiliconANGLE 報導）：語音 AI 公司 ElevenLabs 據報正以約 $330 億估值尋求新一輪融資，未經官方確認。</li>
+      <li><strong>EA 以 AI 重現已故足球評論員 John Motson 聲音</strong>（11/25）：用於 EA Sports FC 27，經家屬同意。</li>
+      </ul>
+      </div>
+      </body>
+      </html>
+      </div>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
