@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W49 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W49
+  date: 2026-12-07
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-12-01 – 2026-12-07 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-07">2026-12-01 – 12-07</time>
+      <h1 class="article__title">語音技術週報 W49</h1>
+
+      <div class="page">
+      <div class="wr-summary">
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>Salesforce 開源 SOV-Omni-1-Mini 語音代理模型</strong>：12/3 發布，31.4B 參數，結合 Whisper large-v3-turbo 與 Gemma 4 31B，Apache 2.0 授權，在 τ-Voice 2.0 開源模型中排名第一（44.9%）。</li>
+      <li><strong>Google 發布 Gemini 4 Live 即時語音模型</strong>：12/2 上線，首次音訊回應延遲 0.39 秒（較 Gemini 3.8 Live 快 3 倍以上），同步推出 Gemini 4 Live Translate 支援 70+ 語言即時口譯。</li>
+      <li><strong>Xing-Audio4.0-ASR 提出「生成式語音辨識」框架</strong>：12/1 arXiv 預印本，結合語音編碼器、MoE 適配器與預訓練 LLM，將 ASR 擴展為指令跟隨式生成任務。</li>
+      <li><strong>TurnBench 基準遭質疑：無需預測輪替即可高分</strong>：arXiv 2612.05869 指出 TurnBench 可被僅依賴語音活動偵測的系統刷高分，對 turn-taking 評測方法提出重要反思。</li>
+      <li><strong>EduCS 中英語碼切換教育語音語料庫發布</strong>：arXiv 2612.05123，包含 IPA 標注的中英語碼切換教學語音資料，可用於語音生成與 ASR 研究。</li>
+      </ol>
+      </div>
+      <div class="wr-topic">
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Salesforce SOV-Omni-1-Mini 同時支援語音輸入轉文字與工具呼叫</h4>
+      <p><strong>來源：</strong>Salesforce / Hugging Face（2026-12-03）</p>
+      <p>SOV-Omni-1-Mini 以 Whisper large-v3-turbo 編碼器直接處理語音輸入，省去 ASR 轉錄步驟即可產生文字回應或結構化工具呼叫。在 Scale AI Audio MultiChallenge 文字輸出排行中排名第五，展示了語音直入 LLM 的 ASR 替代路線。</p>
+      <p><a href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini">Hugging Face 模型頁</a> · <a href="https://siliconangle.com/2026/12/03/salesforce-open-weight-ai-model-that-turns-spoken-requests-into-actions/">SiliconANGLE 報導</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Rihal 發布 RAWA — 阿曼阿拉伯語方言 ASR 開源模型</h4>
+      <p><strong>來源：</strong>Rihal / Hugging Face（2026-12-03）</p>
+      <p>阿曼科技公司 Rihal 開源 RAWA，號稱首個針對阿曼阿拉伯語口語微調的語音轉文字模型，可透過 Hugging Face 取得。為低資源方言 ASR 增添新選項。</p>
+      <p><a href="https://arynews.tv/rihal-unveils-rawa-omans-first-open-source-dialect-speech-model">ARY News 報導</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-item">
+      <h4>Xing-Audio4.0-ASR — 生成式語音辨識技術報告</h4>
+      <p><strong>來源：</strong>arXiv:2612.01575（2026-12-01）</p>
+      <p>提出「Generative Speech Recognition」框架，將 ASR 擴展為指令跟隨式生成任務，架構結合語音編碼器、MoE（混合專家）適配器與預訓練 LLM。報告承諾釋出評估腳本與協議以支持可重現研究。</p>
+      <p><a href="https://arxiv.org/abs/2612.01575">arXiv 論文</a></p>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>Beyond Recognition Accuracy: Efficient CPU Streaming ASR for Dysarthric Speech</h4>
+      <p><strong>作者：</strong>arXiv:2612.03556（2026-12-02）· NeurIPS 2026 Workshop 接收</p>
+      <p>針對語障（dysarthric）語音的串流 ASR 系統，參加 Speech Accessibility Project Challenge 2 Track 2。報告顯示辨識錯誤率與語音清晰度高度相關（清晰語音 19.30% WER vs. 不清晰 57.28%），並提出僅 2.70M 參數的 CNN-GRU 輕量原型。</p>
+      <p><a href="https://arxiv.org/abs/2612.03556">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Collapse of Learned Per-Bin Microphone Array Weighting in Multi-Channel ASR</h4>
+      <p><strong>作者：</strong>arXiv:2612.00837（2026-12-01）</p>
+      <p>研究端到端多聲道 ASR 中學習式逐頻帶通道權重是否真正貢獻了效能提升，對多聲道語音辨識的建模假設提出質疑。</p>
+      <p><a href="https://arxiv.org/abs/2612.00837">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Select or Rewrite: Oracle-Guided Fine-Tuning for Generative ASR Post-Editing</h4>
+      <p><strong>作者：</strong>arXiv:2610.15056（2026 年 10 月，近期受關注）</p>
+      <p>針對 LLM-based ASR 後編輯的新方法：以 Oracle 導向的資料策展微調 LLM，使其在一次推論中從 N-best 假設列表中選擇或改寫，提出三階段管線（beam-search 解碼 → 資料策展 → LLM 後編輯）。</p>
+      <p><a href="https://arxiv.org/abs/2610.15056">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Text-Only LLM Correctors Break Correct Transcripts（修復-破壞分析）</h4>
+      <p><strong>作者：</strong>arXiv:2610.30385（2026 年 10 月，近期受關注）</p>
+      <p>發現純文字 LLM 修正器在修正 ASR 錯誤的同時，會破壞原本正確的轉錄內容，主張音訊接地（audio grounding）是解決此問題的關鍵。對 ASR error correction 的可靠性評估有重要啟示。</p>
+      <p><a href="https://arxiv.org/abs/2610.30385">arXiv 論文</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Salesforce SOV-Omni-1-Mini：開源語音原生 LLM</h4>
+      <p><strong>來源：</strong>Salesforce（2026-12-03）</p>
+      <p>31.4B 參數的開源語音理解模型，以 Whisper large-v3-turbo 為音訊編碼器搭配 Gemma 4 31B LLM，直接從語音輸入生成文字回應或結構化工具呼叫。在 Scale AI Audio MultiChallenge 排行第五，Big Bench Audio 語音推理得分 97.0%（OpenAI GPT-Realtime-2.1 High 為 95.8%）。Apache 2.0 授權，僅支援英語，需 1 張 80GB H100/H200。</p>
+      <p><a href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini">Hugging Face</a> · <a href="https://www.unite.ai/salesforce-releases-open-weight-sov-omni-1-mini-for-voice-agents/">Unite.AI 報導</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-item">
+      <h4>Speaker Separation via Audio Language Modeling (LlaSep)</h4>
+      <p><strong>來源：</strong>arXiv:2612.01470（2026-12-01）· ICML 2026 接收</p>
+      <p>提出 LlaSep，完全在離散 token 域中以自迴歸語言模型進行說話者分離。在合成資料上訓練，於 LibriCSS 和 CallHome 上匹配先前基線，同時顯著提升音訊品質。展示了 audio language modeling 在語音分離任務上的可行性。</p>
+      <p><a href="https://arxiv.org/abs/2612.01470">arXiv 論文</a> · <a href="https://icml.cc/virtual/2026/77329">ICML 2026 頁面</a></p>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>Investigating Necessity and Sufficiency of Multimodal Interaction in Music-QA LLMs</h4>
+      <p><strong>作者：</strong>arXiv:2612.05860（2026-12-05）· 投稿 ICASSP 2027</p>
+      <p>以 DIME 方法測試 Qwen2.5-Omni-7B 和 AudioFlamingo3 在音樂問答中如何結合音訊與文字模態。系統性分析 Audio LLM 中多模態交互的必要性與充分性，為模型設計提供指引。</p>
+      <p><a href="https://arxiv.org/abs/2612.05860">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Language as a First-Class Citizen in Multimodal Representation Learning</h4>
+      <p><strong>作者：</strong>arXiv:2612.02712（2026-12-02）</p>
+      <p>涵蓋視覺、音訊、影片與 fMRI 的多模態表示學習框架，發現每個模態用一個凍結編碼器即可在多個 LLM 家族間通用。對 Audio LLM 的模態融合架構有參考價值。</p>
+      <p><a href="https://arxiv.org/abs/2612.02712">arXiv 論文</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Google 發布 Gemini 4 Live — 即時語音對話模型</h4>
+      <p><strong>來源：</strong>Google AI Studio（2026-12-02）</p>
+      <p>Gemini 4 Live 是 Google 最新的語音對話模型，首次音訊回應延遲降至 0.39 秒，較前代 Gemini 3.8 Live 快 3 倍以上。支援超過 2,000 種預設語音與自訂語音複製。Google 自報 τ-Voice v2 分數 79.6%（前代 65.1%）。同步發布 Gemini 4 Live Translate，支援 70+ 語言即時口譯。開發者預覽版。</p>
+      <p><a href="https://aistudio.google.com/docs/models/gemini-4-live">Google AI Studio 文件</a> · <a href="https://chatmaxima.com/blog/gemini-4-live/">ChatMaxima 分析</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>SemiAnalysis 報告：語音代理在客服任務上成功率翻倍</h4>
+      <p><strong>來源：</strong>SemiAnalysis（2026-12-05）</p>
+      <p>報告指出 Google、OpenAI、xAI 的語音代理在 2026 年 3 月至 10 月間，真實客服任務成功率大約翻倍。最佳全雙工模型目前可完成約 70% 的真實客服場景。語音代理產業正從技術展示走向實際部署。</p>
+      <p><a href="https://fourweekmba.com/ai-voice-agents-doubled-support-scores-in-2026-semianalysis">FourWeekMBA 報導</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-item">
+      <h4>Salesforce SOV-Omni-1-Mini（語音代理場景）</h4>
+      <p><strong>來源：</strong>Salesforce（2026-12-03）</p>
+      <p>雖然 SOV-Omni-1-Mini 目前僅輸出文字（需外接 TTS），但其語音直入架構為語音代理提供了開源替代方案。目前為英語輪流式（turn-based）設計，全雙工版本即將推出。附帶語音代理範例（cookbook）。</p>
+      <p><a href="https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini">Hugging Face</a> · <a href="https://www.topcalls.ai/blog/sov-omni-1-mini-salesforce-open-voice-model">TopCalls 分析</a></p>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>本週無重大 S2S 新論文發表</h4>
+      <p>近期值得回顧的相關工作：<strong>RelayS2S</strong>（arXiv:2603.23346，2026 年 3 月）提出雙路徑投機生成架構，快速路徑以 S2S 模型產生低延遲前綴（P90 首 chunk 延遲 81ms），慢路徑以 ASR+LLM 串接補完回應品質，兩路徑共用同一 TTS session。</p>
+      <p><a href="https://arxiv.org/abs/2603.23346">arXiv 論文</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>4. Turn Detection &amp; Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>本週無重大產業新聞</h4>
+      <p>Semantic VAD 相關的產品整合持續進行中：OpenAI Realtime API 的 semantic_vad 模式、Gradium STT 原生 Semantic VAD、Pipecat Smart Turn v3 等工具已進入穩定部署階段。</p>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>TurnBench (v1) Can Be Solved Without Predicting Turn-Taking</h4>
+      <p><strong>作者：</strong>arXiv:2612.05869（2026-12-05）</p>
+      <p>對 TurnBench 基準提出重要質疑：發現僅依賴語音活動偵測（不做語義輪替預測）的系統也能在 TurnBench 上取得高分。作者認為這暴露了當前 turn-taking 評測方法的根本缺陷，對基準設計提出改進建議。</p>
+      <p><a href="https://arxiv.org/abs/2612.05869">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>回顧：TurnFSM — 有限狀態機驅動的全雙工 Semantic VAD</h4>
+      <p><strong>來源：</strong>arXiv:2609.04240（清華大學 / 華為，2026 年 9 月）</p>
+      <p>將輪替控制建模為顯式有限狀態轉移，結合串流式 Semantic VAD 與話語級拒絕判斷。近期在 turn-taking 研究中被頻繁引用，本週 TurnBench 批評論文中也有討論。</p>
+      <p><a href="https://arxiv.org/abs/2609.04240">arXiv 論文</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>5. 語音相關公開資料集</h2>
+      <div class="wr-item">
+      <h4>EduCS：中英語碼切換教育語音語料庫（附 IPA 標注）</h4>
+      <p><strong>來源：</strong>arXiv:2612.05123（2026-12-05）</p>
+      <p>新發布的中英語碼切換（code-switched）教育場景語音語料庫，包含 IPA 音標標注，可用於語音生成研究。標注管線使用多模態 LLM，並在 CosyVoice3 和 dots.tts-soar 上進行了微調實驗。</p>
+      <p><a href="https://arxiv.org/abs/2612.05123">arXiv 論文</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Neural Voice Watermark Removal 語音資料集（Zenodo）</h4>
+      <p><strong>來源：</strong>Zenodo（2026-11-27，v1.0.2）</p>
+      <p>配合 IEEE Transactions on Multimedia 論文發布的語音資料集，包含乾淨語音片段，授權為 CC BY 4.0。主要用於語音浮水印移除研究。</p>
+      <p><a href="https://zenodo.org/records/24593843">Zenodo 頁面</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>本週無其他重大語音資料集發布</h4>
+      <p>近期值得留意的大型資料集：<strong>NVIDIA Granary v2</strong>（2026 年發布）提供跨 48 語言、約 42 萬至 84 萬小時（依計算方式不同）的 ASR 語音資料清單，可透過 Hugging Face 取得公開 manifest。</p>
+      <p><a href="https://huggingface.co/datasets/nvidia/granary-v2">Hugging Face</a> · <a href="https://blogs.nvidia.com/blog/speech-ai-dataset-models">NVIDIA 部落格</a></p>
+      </div>
+      </div>
+      </div>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
