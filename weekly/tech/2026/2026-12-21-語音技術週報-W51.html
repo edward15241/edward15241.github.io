@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W51 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W51
+  date: 2026-12-21
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-12-15 – 2026-12-21 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-21">2026-12-15 – 12-21</time>
+      <h1 class="article__title">語音技術週報 W51</h1>
+
+      <div class="wr">
+      <div class="wr-summary">
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>COMUS：端到端多說話者對話語音翻譯</strong>：arXiv 12/18，基於 Qwen3-Omni 的端到端系統，可同時翻譯多說話者對話並保留各說話者音色，已被 ICLR 2027 錄用。</li>
+      <li><strong>HOJO-ASR-Multi-V1 開源多語言 ASR</strong>：12/15 上架 arXiv 與 HuggingFace，基於 Qwen3 的 Encoder-Adapter-LLM 架構，支援德、法、西、葡、日、義、阿、韓、俄等語言，5 語平均 WER 3.54%，Apache 2.0 授權。</li>
+      <li><strong>Chao Phraya ASR：開源泰語語音辨識</strong>：arXiv 12/17，618M 參數泰語 ASR，6 組公開測試集加權 CER 12.80%，以公開資料訓練。</li>
+      <li><strong>AudioLoop：長音訊推理框架</strong>：NeurIPS 2026 論文 12/16 上線，提出程式導引的迭代推理框架，解決音訊語言模型在長錄音上的表現退化問題。</li>
+      </ol>
+      </div>
+      <div class="wr-topic">
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大產品發布或產業動態。</p>
+      <h3>模型</h3>
+      <div class="wr-item">
+      <h4>HOJO-ASR-Multi-V1：開源多語言 ASR 模型</h4>
+      <p><strong>來源：</strong>HojoAI（2026-12-15）</p>
+      <p>基於 Qwen3 的 Encoder-Adapter-LLM 架構多語言語音辨識模型，支援德語、法語、西語、葡語、日語、義語、阿拉伯語、韓語、俄語等語言。在 CoVoST、FLEURS、MLS 等公開基準上，5 語平均 WER 報告為 3.54%。採 Apache 2.0 授權，權重已上架 HuggingFace。</p>
+      <p><a href="https://huggingface.co/HojoAI/Hojo-ASR-Multi-V1">HuggingFace</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Chao Phraya ASR：開源泰語與伊善語語音辨識</h4>
+      <p><strong>來源：</strong>arXiv:2612.28904（2026-12-17）</p>
+      <p>618M 參數的泰語語音辨識模型，透過微調開源泰語 transducer 並以公開語音資料訓練。在 6 組公開泰語測試集上加權字元錯誤率（CER）12.80%，同時支援伊善語（Isan）方言。</p>
+      <p><a href="https://arxiv.org/abs/2612.28904">arXiv</a></p>
+      </div>
+      <h3>論文</h3>
+      <p class="none">本週無新 ASR 論文發布。近期可關注方向：LLM-based ASR post-editing 領域持續活躍，包括 N-best 列表的 select-or-rewrite 策略（arXiv:2610.15056）以及 text-only corrector 可能損害正確轉錄的發現（arXiv:2610.30385），均為近月重要研究。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大 Audio LLM 產品發布。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新 Audio LLM 模型發布。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>AudioLoop: Program-Guided Iterative Reasoning Over Long-Form Speech</h4>
+      <p><strong>來源：</strong>NeurIPS 2026（arXiv 2026-12-16 上線）</p>
+      <p>針對音訊語言模型（ALM）在長錄音上表現退化的問題，提出程式導引的迭代推理框架：由根模型生成程式碼來分段音訊、呼叫局部音訊或文字子模型，並在持久執行環境中累積證據。作者認為外部記憶與音訊工具是長語境語音推理的實用路徑。</p>
+      <p><a href="https://neurips.cc/virtual/2026/173783">NeurIPS 2026</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>SpectroBench: Can Vision-Language Models Read and Draw Voice?</h4>
+      <p><strong>來源：</strong>arXiv:2612.15377（2026-12 中旬）</p>
+      <p>測試視覺語言模型能否從語譜圖讀取語音資訊以及繪製語譜圖的基準測試。任務設計為「看見」音訊而非「聽見」音訊，涵蓋讀取與繪製兩個方向，為探索跨模態音訊理解提供新角度。</p>
+      <p><a href="https://arxiv.org/abs/2612.15377">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大 S2S 產品更新。背景：Artificial Analysis S2S 排行榜持續更新，Ming-3.0-audio-flash 以 Big Bench Audio 99.8% 居榜首，StepAudio 3 Realtime 以對話動態 98.9% 領先。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新 S2S 模型發布。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>COMUS: Towards End-to-End Conversational Multi-Talker Speech-to-Speech Translation</h4>
+      <p><strong>來源：</strong>arXiv:2612.30247（2026-12-18，已被 ICLR 2027 錄用）</p>
+      <p>提出端到端多說話者對話語音翻譯系統 COMUS，基於 Qwen3-Omni 架構。Thinker 模組以自迴歸方式預測文字、說話者標籤與 BiCodec 語音 token 的單一串流，無需額外的說話者分離或語者辨識階段。主觀聽測顯示在說話者相似度、翻譯準確度與對話自然度上優於多數級聯基線。</p>
+      <p><a href="https://arxiv.org/abs/2612.30247">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>4. Turn Detection &amp; Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大產業動態。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新模型/工具發布。</p>
+      <h3>論文</h3>
+      <p class="none">本週無新論文發布。背景：Pipecat Smart Turn v3.2 仍為目前最廣泛部署的開源輪替偵測模型（約 8M 參數、CPU 推理約 12ms）；OpenAI Realtime API 的 semantic_vad 模式持續可用。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>5. 語音相關公開資料集</h2>
+      <p class="none">本週無新語音資料集發布。</p>
+      </div>
+      </div>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
