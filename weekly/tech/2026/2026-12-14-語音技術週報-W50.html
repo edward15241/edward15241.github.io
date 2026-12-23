@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W50 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W50
+  date: 2026-12-14
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-12-08 – 2026-12-14 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-14">2026-12-08 – 12-14</time>
+      <h1 class="article__title">語音技術週報 W50</h1>
+
+      <div class="page">
+      <div class="wr-summary">
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>Cohere Transcribe 2 開源發布</strong>：12/7 釋出 2B 參數開放權重 ASR 模型（Apache 2.0），在 HF Open ASR Leaderboard 開源模型中排名第一，英文 7 組公開測試集平均 WER 4.39%；同步釋出 450M 邊緣版 Nano。</li>
+      <li><strong>Google 推出 Gemini Transcribe 1 語音轉文字模型</strong>：12/10 上線，支援 93 種語言、最長 8 小時音訊批次轉錄，另有串流版 Transcribe Live 1，均透過 Gemini API 提供。</li>
+      <li><strong>VoxNexus-ASR-v1 端側小模型</strong>：arXiv 12/9，中文 28M / 英文 24M 兩款超輕量串流 ASR 模型，英文版以社群授權開放權重。</li>
+      <li><strong>Ermis Voice：CPU 電話語音代理的輪替偵測</strong>：arXiv 12/9，針對 CPU 環境的電話語音代理提出學習式 turn-end 偵測器，在停頓與回應詞場景中假接管率低於 GPU 全雙工模型。</li>
+      <li><strong>「How to Train a Frontier LLM-based ASR」</strong>：arXiv 12/11，提出 1B 參數聲學編碼器 + LLM 架構的 ASR 訓練方法論，在同規模公開系統中具競爭力。</li>
+      </ol>
+      </div>
+      <div class="wr-topic">
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <div class="wr-item">
+      <h4>Cohere 發布 Transcribe 2 開放權重 ASR 模型</h4>
+      <p><strong>來源：</strong>Cohere（2026-12-07）</p>
+      <p>Cohere 釋出 Transcribe 2（2B 參數）與 Transcribe 2 Nano（450M 參數）兩款從零訓練的開放權重語音辨識模型，採 Apache 2.0 授權，權重已上架 Hugging Face。Transcribe 2 支援英、法、德、義、西、葡、希、荷、波、中、日、韓、越、阿拉伯 14 種語言。在 HF Open ASR Leaderboard 7 組公開英文測試集上平均 WER 4.39%，為開放權重模型第一；噪音場景 CHiME-6 達 13.26% WER（Whisper large-v3 為 20.29%）。Nano 版針對邊緣與大量推論場景設計。弱項為語碼轉換（CS-FLEURS 21.16% WER）。</p>
+      <p><a href="https://the-decoder.com/cohere-releases-open-source-model-that-tops-speech-recognition-benchmarks/">The Decoder 報導</a> · <a href="https://www.marktechpost.com/2026/12/09/cohere-transcribe-2-0-open-speech-recognition-model/">MarkTechPost</a> · <a href="https://huggingface.co/blog/CohereLabs/cohere-transcribe-03-2026-release">HuggingFace Blog</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Google 推出 Gemini Transcribe 1 語音轉文字模型</h4>
+      <p><strong>來源：</strong>Google（2026-12-10）</p>
+      <p>Google 發布兩款專門語音轉文字模型：Gemini Transcribe 1（批次轉錄，最長 8 小時音訊）與 Gemini Transcribe Live 1（串流轉錄）。支援 93 種語言、字級時間戳、最多 1,000 個自訂詞彙。Google 報告非串流 WER 為 2.2%（前代 2.6%）。兩者均為閉源 API，透過 Gemini API 與 Google AI Studio 提供。</p>
+      <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/">Google Blog</a> · <a href="https://ai.google.dev/gemini-api/docs/transcribe">API 文件</a></p>
+      </div>
+      <h3>模型</h3>
+      <div class="wr-item">
+      <h4>VoxNexus-ASR-v1：端側超輕量串流 ASR</h4>
+      <p><strong>來源：</strong>arXiv:2612.14803（2026-12-09）</p>
+      <p>發布中文 28M（zh-28M）與英文 24M（en-24M）兩款超小型串流語音辨識模型，附技術報告。en-24M 在 Open ASR Leaderboard 7 組測試集上離線 WER 8.03%、串流 WER 9.00%，以社群授權（非商用免費）開放權重。模型體積極小，適合裝置端部署。</p>
+      <p><a href="https://arxiv.org/abs/2612.14803">arXiv</a></p>
+      </div>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>How to Train a Frontier LLM-based ASR Model</h4>
+      <p><strong>來源：</strong>arXiv:2612.15931（2026-12-11）</p>
+      <p>提出以 1B 參數聲學編碼器搭配語言模型的 ASR 訓練方法論。在廣泛評測套件上與同規模公開 ASR 系統具競爭力，為 LLM-based ASR 的系統性訓練提供實務參考。</p>
+      <p><a href="https://arxiv.org/abs/2612.15931">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>Adapting Speech Foundation Models for Target-Speaker ASR via Prefix-Based Enrollment-Mixture Attention</h4>
+      <p><strong>來源：</strong>arXiv:2612.17066（2026-12-10）</p>
+      <p>針對多人重疊語音中辨識目標說話者的場景，在凍結的 Qwen3-ASR-1.7B LLM 解碼器上加入前綴式註冊混合注意力機制，讓模型根據目標說話者的語音片段選擇性辨識。為目標說話者 ASR 提供一種低參數適配方案。</p>
+      <p><a href="https://arxiv.org/abs/2612.17066">arXiv</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大 Audio LLM 產品發布。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新 Audio LLM 模型發布。近期可關注的背景：HalluAudio 基準測試（2026）針對大型音訊語言模型的幻覺問題進行系統性評測，涵蓋 Qwen2.5-Omni-7B、Kimi-Audio-7B、Phi-4-Multimodal 等當前主流模型。</p>
+      <h3>論文</h3>
+      <p class="none">本週無新 Audio LLM 論文發布。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大 S2S 產品更新。背景：Artificial Analysis 的 S2S 排行榜持續更新，目前延遲最低的模型包括 Raon SpeechChat（0.04s）與 Gemini 4 Live（0.41s）；Microsoft MAI Realtime 1（$0.01/分鐘）與 Boson Higgs Realtime（~700ms 延遲、100+ 語言）為近期發布但在本週之前上線的 S2S 方案。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新 S2S 模型發布。</p>
+      <h3>論文</h3>
+      <p class="none">本週無新 S2S 論文發布。</p>
+      </div>
+      <div class="wr-topic">
+      <h2>4. Turn Detection &amp; Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p class="none">本週無重大產業動態。背景：語義 VAD（Semantic VAD）持續在語音代理領域獲得採用，OpenAI Realtime API 已提供 semantic_vad 模式，Gradium 則將語義 VAD 內建於其 STT 服務中。</p>
+      <h3>模型</h3>
+      <p class="none">本週無新模型/工具發布。</p>
+      <h3>論文</h3>
+      <div class="wr-item">
+      <h4>Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents</h4>
+      <p><strong>來源：</strong>arXiv:2612.12906（2026-12-09）</p>
+      <p>針對 CPU 環境的電話語音代理，提出學習式 turn-end 偵測器取代純靜音閾值方案。實驗比較學習式偵測與靜音端點的表現，結果在停頓與回應詞（backchannel）場景中，假接管率（false takeover）低於開源 GPU 全雙工模型，適合低成本電話部署場景。</p>
+      <p><a href="https://arxiv.org/abs/2612.12906">arXiv</a></p>
+      </div>
+      <div class="wr-item">
+      <h4>From Voice Activity to Active Listening: A Semantic Turn-Taking Controller for Full-Duplex Voice Agents</h4>
+      <p><strong>來源：</strong>NeurIPS 2026（2026-12）</p>
+      <p>NeurIPS 2026 收錄論文，提出超越傳統 VAD 與靜音計時器的語義輪替控制器，支援全雙工互動與主動聆聽（active listening）。該方法結合聲學與語義線索判斷輪替時機，代表學界對語義 VAD 領域的持續關注。</p>
+      <p><a href="https://neurips.cc/virtual/2026/162430">NeurIPS 2026</a></p>
+      </div>
+      </div>
+      <div class="wr-topic">
+      <h2>5. 語音相關公開資料集</h2>
+      <p class="none">本週無新語音資料集發布。近期可關注的背景：LISTENER-BENCH 評測即時語音模型在自然對話中的聆聽能力（輪替行為）；TurnBench（arXiv:2608.25218）為輪替動態提供多領域基準測試；CAMEO 為多語言情感語音語料庫，附排行榜。</p>
+      </div>
+      </div>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
