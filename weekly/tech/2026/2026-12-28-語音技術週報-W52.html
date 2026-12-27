@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>語音技術週報 W52 · Personal Archive</title>
+<link rel="stylesheet" href="../../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../../index.html">Home</a></li>
+      <li><a href="../../../research/index.html">Research</a></li>
+      <li><a href="../../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../../travel/index.html">Travel</a></li>
+      <li><a href="../../../journal/index.html">Journal</a></li>
+      <li><a href="../../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: 語音技術週報 W52
+  date: 2026-12-28
+  category: weekly/tech
+  visibility: public
+  tags: 
+  summary: 2026-12-22 – 2026-12-28 的科技新聞、論文與 AI 發展整理。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-28">2026-12-22 – 12-28</time>
+      <h1 class="article__title">語音技術週報 W52</h1>
+
+      <h2>本週重點摘要</h2>
+      <ol>
+      <li><strong>Zyphra ZONOS3-Small 開源統一音訊模型</strong>：12/22 以 Apache 2.0 發布，61B MoE（3.9B 活躍參數），單一模型涵蓋語音合成、語音辨識與音訊問答，號稱 HuggingFace 多語言 Open ASR 排行榜開源模型第一。</li>
+      <li><strong>Search-ASR：搜尋增強實體辨識 ASR</strong>：arXiv 12/23，FunAudioLLM 團隊提出讓 ASR 模型主動搜尋網路查證實體名稱拼寫，英文 WER 降低 53.1%、中文 CER 降低 25.5%（相對於 Qwen3-Omni），已被 ICLR 2027 錄用。</li>
+      <li><strong>VOX：語言模型直接生成波形</strong>：arXiv 12/23，讓預訓練文字 LLM（Qwen3-4B）直接生成 24kHz 原始音訊，不需離散音訊 token 或獨立 vocoder，Seed-TTS-Eval 英文 WER 2.59%。</li>
+      <li><strong>語音 AI 產業進入白熱化競爭</strong>：CNBC 12/23 報導 OpenAI、Anthropic、Meta 三方在語音 AI 加速佈局；Gartner 預測 2030 年語音 AI 將處理超過 70% 企業語音互動。</li>
+      </ol>
+      <h2>1. 語音辨識 (ASR / Speech Recognition)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <ul>
+      <li><strong>語音 AI 三強爭霸</strong>（CNBC，2026-12-23）：報導指出 OpenAI、Anthropic 與 Meta 正加速擴展語音 AI 工具，企業端語音互動市場快速成長。<br>
+      <a href="https://www.cnbc.com/2026/12/23/openai-anthropic-meta-expand-ai-voice-tools.html">CNBC</a></li>
+      <li><strong>Novartis 發布 AI 語音轉文字治理框架</strong>（2026-12-26）：針對患者支援中心的 AI 語音轉文字應用，發布資料驅動的治理框架，涵蓋品質控制與合規要求。<br>
+      <a href="https://www.einnews.com/pr_news/964937298/novartis-advances-ai-speech-to-text-governance-framework-to-support-data-driven-patient-support-operations">EIN Presswire</a></li>
+      </ul>
+      <h3>模型</h3>
+      <div>
+      <h4>Zyphra ZONOS3-Small：統一開源音訊模型（含 ASR）</h4>
+      <p><strong>來源：</strong>Zyphra（2026-12-22）</p>
+      <p>61B 參數 MoE 架構（3.9B 活躍參數），單一模型整合語音合成、語音辨識與音訊問答。Zyphra 自報在 HuggingFace 多語言 Open ASR 排行榜上為開源模型第一、整體第四。支援 100+ 語音語言，Apache 2.0 授權，8-bit 版本可在單張 80GB GPU 運行。</p>
+      <p><a href="https://huggingface.co/Zyphra/ZONOS3-Mini">HuggingFace</a> · <a href="https://runtimewire.com/article/zyphra-zonos3-small-open-audio-model">RuntimeWire</a></p>
+      </div>
+      <h3>論文</h3>
+      <div>
+      <h4>Search-ASR: Training Speech Agents to Search for Entity-Aware Speech Recognition</h4>
+      <p><strong>來源：</strong>arXiv:2612.38649（2026-12-23，已被 ICLR 2027 錄用）</p>
+      <p>FunAudioLLM 團隊提出讓語音辨識模型在轉錄過程中主動搜尋網路，查證新興或長尾實體名稱的拼寫。在 498 條英文與 395 條中文測試語句上，相對 Qwen3-Omni 分別降低 53.1% WER 與 25.5% CER。模型權重與程式碼已釋出，但需搭配 Serper 搜尋 API 使用。</p>
+      <p><a href="https://arxiv.org/abs/2612.38649">arXiv</a> · <a href="https://huggingface.co/FunAudioLLM/Search-ASR">HuggingFace</a></p>
+      </div>
+      <h2>2. Audio LLM</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p>本週無重大 Audio LLM 產品發布。</p>
+      <h3>模型</h3>
+      <div>
+      <h4>Zyphra ZONOS3-Small（同上）</h4>
+      <p><strong>來源：</strong>Zyphra（2026-12-22）</p>
+      <p>除 ASR 能力外，ZONOS3-Small 亦具備音訊理解與問答能力，可視為統一的音訊語言模型。開發者可用單一模型完成語音辨識、語音合成與音訊內容理解，無需分別部署不同模型。Apache 2.0 授權。</p>
+      </div>
+      <h3>論文</h3>
+      <div>
+      <h4>VOX: Language Models Speak in Waveforms</h4>
+      <p><strong>來源：</strong>arXiv:2612.38633（2026-12-23）</p>
+      <p>讓預訓練文字 LLM（Qwen3-4B）直接生成 24kHz 原始音訊波形，不需離散音訊詞彙或獨立 vocoder。核心方法結合 chunk 間因果自迴歸（KV-cache 跨 2 秒 chunk，動態停止）與 chunk 內雙向 x-prediction flow matching。以 100K 小時語音訓練，在 Seed-TTS-Eval 英文基準上報告 WER 2.59%。</p>
+      <p><a href="https://arxiv.org/abs/2612.38633">arXiv</a></p>
+      </div>
+      <h2>3. Speech-to-Speech (S2S)</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p>本週無重大 S2S 產品更新。背景：上週（W51）Google 發布 Gemini Live Duplex 1（首個全雙工語音模型）與 Meta 開放 Muse Realtime Voice API，S2S 領域競爭持續升溫。</p>
+      <h3>模型</h3>
+      <p>本週無新 S2S 模型發布。</p>
+      <h3>論文</h3>
+      <p>本週無新 S2S 論文發布。</p>
+      <h2>4. Turn Detection &amp; Semantic VAD</h2>
+      <h3>新聞 / 產業動態</h3>
+      <p>本週無重大產業動態。</p>
+      <h3>模型</h3>
+      <p>本週無新模型/工具發布。背景：Fish Audio ATD（0.6B 串流輪替偵測模型，12/14 隨 Realtime1-Mini 釋出）為近期最受關注的開源輪替偵測模型，但以自定義授權發布，非標準開源。</p>
+      <h3>論文</h3>
+      <p>本週無新論文發布。</p>
+      <h2>5. 語音相關公開資料集</h2>
+      <p>本週無新語音資料集發布（聖誕假期週）。</p>
+
+      <nav class="article-nav">
+        <a href="../index.html">← 回Tech Weekly</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../../assets/js/main.js"></script>
+</body>
+</html>
