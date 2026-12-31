@@ -60,7 +60,7 @@ scripts/shell.py           文章頁面外殼（上面兩支共用）
 
 `build.py` 掃描全站文章的 metadata，重新產生：
 
-- 首頁的 Recent Updates 與 This Week
+- 首頁的日期、Recent Updates 與 This Week
 - 各分類頁的文章列表
 - `archive/` 的年份索引
 - 每一頁的導覽列

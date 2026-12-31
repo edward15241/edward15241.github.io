@@ -19,6 +19,7 @@
      recent=<分類>    該分類的最近更新
      latest=weekly    每個週報分類各取最新一篇（首頁 This Week 用）
      entries=archive-all   全站，依年份分組
+     updated=all      最新一篇文章的日期（首頁頁首用）
 
 3. 檢查站內連結
    回報指向不存在檔案的 href。
@@ -107,6 +108,8 @@ def collect():
 
 def prefix_for(page_rel):
     """從某頁面回到站根要幾層 ../"""
+    if page_rel == '404.html':      # 任何深度的錯誤網址都會顯示這一頁，只能用絕對路徑
+        return '/'
     return '../' * (len(pathlib.PurePosixPath(page_rel).parts) - 1)
 
 
@@ -210,6 +213,10 @@ def main():
             lambda m: m.group(1) + '\n' + render_nav(page_rel) + '\n    ' + m.group(3), new)
 
         def fill(m):
+            if m.group(2) == 'updated':
+                date = arts[0].date.replace('-', '.') if arts else ''
+                return (f'{m.group(1)}\n      <p class="now__date">{date}</p>\n      '
+                        f'{m.group(5)}')
             mode, items = select(m.group(2), m.group(3), arts)
             body = (render_archive if mode == 'archive' else render_entries)(items, page_rel)
             return m.group(1) + '\n' + body + '\n      ' + m.group(5)
