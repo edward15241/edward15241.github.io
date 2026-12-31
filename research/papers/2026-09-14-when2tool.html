@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Agents Already Know When to Call Tools – Even Without Reasoning · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: LLM Agents Already Know When to Call Tools – Even Without Reasoning
+  date: 2026-09-14
+  category: research/papers
+  visibility: public
+  tags: llm, interpretability, dataset
+  summary: LLM agent 的 hidden state 在生成前就已線性可解碼地「知道」該不該呼叫 tool（AUROC 0.89–0.96），只是 generation 用不出來；用 linear probe 讀出訊號、再 prefill 一句 steering sentence，即可選擇性砍掉不必要的呼叫。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-14">2026-09-14</time>
+      <h1 class="article__title">LLM Agents Already Know When to Call Tools – Even Without Reasoning</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2605.09252">arXiv:2605.09252</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>LLM agent 的 hidden state 在生成前就已線性可解碼地「知道」該不該呼叫 tool（AUROC 0.89–0.96），只是 generation 用不出來；用 linear probe 讀出訊號、再 prefill 一句 steering sentence，即可選擇性砍掉不必要的呼叫。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>提出 WHEN2TOOL benchmark：18 環境、三類 tool necessity、三級難度、零 API 成本。</li>
+      <li>Prompt-only 與 Reason-then-Act 控制都太粗糙；後者在 Llama 上讓 tool call 直接歸零。</li>
+      <li>PROBE&amp;PREFILL 不需額外 forward pass、&lt;1ms overhead，90 筆標註即達 AUROC 0.81。</li>
+      <li>⚠️ 摘要「減少 48% tool call」經驗算實為 <strong>36.8%</strong>（把「每題少 0.48 次」誤寫成百分比）；附錄 H 自己寫的是 21–38%。</li>
+      <li>⚠️ Llama-3.1-8B 上本方法輸給單純的 Sparse prompt（69.7% vs 81.4%）。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Induction Head Origins of SLAM-ASR Speech Recognition Models · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Induction Head Origins of SLAM-ASR Speech Recognition Models
+  date: 2026-11-23
+  category: research/papers
+  visibility: public
+  tags: asr, llm, speech, attention, interpretability, hallucination, librispeech
+  summary: SLAM-ASR（只訓 projector、encoder 與 LLM 全凍結）之所以有效，是因為它借用了 frozen LLM 在文字預訓練時就長好的 induction heads——把 speech embeddings 當成「第一次出現」，靠 prefix matching 在聲學序列裡找出下一個該說的詞。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-23">2026-11-23</time>
+      <h1 class="article__title">Induction Head Origins of SLAM-ASR Speech Recognition Models</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2611.24721">arXiv:2611.24721</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>SLAM-ASR（只訓 projector、encoder 與 LLM 全凍結）之所以有效，是因為它<strong>借用了 frozen LLM 在文字預訓練時就長好的 induction heads</strong>——把 speech embeddings 當成「第一次出現」，靠 prefix matching 在聲學序列裡找出下一個該說的詞。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>RQ1</strong>：把 PM score 最高的 10 個 head 對語音的 attention 切斷，WER 在三個 decoder 全面上升（Llama 3.4→7.7、Gemma 3.9→23–54、Ministral 3.2→4.7）；而同層隨機抽 10 個 head 切斷<strong>幾乎沒有影響</strong>。Gemma 退化最劇是因為 10 個 head 佔其總數 5%（Llama/Ministral 僅 1.5%/1.2%）——這組 head 數統計與 §4.4 的「3% = 20/6/25」反推一致。</li>
+      <li><strong>RQ2</strong>：找到成對的 head，共用 GQA 的 K/V、輸出方向相反，效果等同 effective attention <code>a(h1) − λ·a(h2)</code>，是一種<strong>未經訓練就自發存在的受限 differential attention</strong>。最強證據：Llama 只封 h1 → WER 45–56；兩個一起封 → 僅 3.8–7.2。</li>
+      <li><strong>RQ3</strong>：推論時把這些 head 的輸出乘 1.5，在 Llama 與 Ministral 降低 WER 與 insertion rate，Gemma 失效。但我驗算後發現<strong>改善幾乎 100% 集中在 babble 0 dB 這一種條件</strong>，其餘三種噪音條件合計貢獻不到 1 點。</li>
+      <li><strong>作者自己的實務建議</strong>：聯合訓練 projector 與 decoder 時，只更新 PM score 最高的那些 head。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

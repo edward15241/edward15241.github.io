@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct Preference Optimization for English-Mandarin Code-Switching Speech Recognition in Audio LLMs · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Direct Preference Optimization for English-Mandarin Code-Switching Speech Recognition in Audio LLMs
+  date: 2026-10-28
+  category: research/papers
+  visibility: public
+  tags: asr, llm, speech, alignment, code-switching, hallucination, multi-modal, data-augmentation
+  summary: 用 DPO 把 ground-truth 混語轉寫當 chosen、LLM 生成的「整句翻成單一語言」當 rejected，三個 Audio LLM 都從翻譯／漏語言／幻覺轉回逐字照抄 —— 但增益幾乎集中在 in-distribution。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-28">2026-10-28</time>
+      <h1 class="article__title">Direct Preference Optimization for English-Mandarin Code-Switching Speech Recognition in Audio LLMs</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2605.23975">arXiv:2605.23975</a> · A*STAR (I2R)、Nanyang Technological University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>用 DPO 把 ground-truth 混語轉寫當 chosen、LLM 生成的「整句翻成單一語言」當 rejected，三個 Audio LLM 都從翻譯／漏語言／幻覺轉回逐字照抄 —— 但增益幾乎集中在 in-distribution。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>歸納出三種失效模式：language omission、translation-instead-of-transcription、hallucination。</li>
+      <li>100K preference pairs（567 小時），其中 86% 是 EMILIA 中英 clip 串接而成的合成句間混語。</li>
+      <li>表 6 的 12 個相對改善我全部重算過，與論文敘述一致；89.6%（Phi-4／EMILIA）與 20.0%（Qwen2-Audio／SEAME dev man）兩個頭條數字也對。</li>
+      <li>但 Qwen2-Audio 改善後在 SEAME dev sge 仍有 85.52% MER —— 相對數字掩蓋了絕對上的不可用。</li>
+      <li>原本 code-switching 資料最多的 MERaLiON 改善最小（−0.7%～−2.0%），與「elicit latent ability」的主張方向相反。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

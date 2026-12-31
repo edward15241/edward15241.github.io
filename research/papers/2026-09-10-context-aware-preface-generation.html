@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-Latency Turn-Taking via Context-Aware Preface Generation in a Real-World Dialogue Robot · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Low-Latency Turn-Taking via Context-Aware Preface Generation in a Real-World Dialogue Robot
+  date: 2026-09-10
+  category: research/papers
+  visibility: public
+  tags: speech, llm, streaming
+  summary: 在使用者還在講話時就先判斷「意圖夠不夠明朗」，提前用 LLM 生成一句 10 字以內的語境化前置回應來守住地板，同時在背後生成主回應；購物中心實地實驗證實這是一個時機上的 trade-off，而非全面勝出。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-10">2026-09-10</time>
+      <h1 class="article__title">Low-Latency Turn-Taking via Context-Aware Preface Generation in a Real-World Dialogue Robot</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2607.23204">arXiv:2607.23204</a> · CyberAgent、京都大学</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>在使用者還在講話時就先判斷「意圖夠不夠明朗」，提前用 LLM 生成一句 10 字以內的語境化前置回應來守住地板，同時在背後生成主回應；購物中心實地實驗證實這是一個時機上的 trade-off，而非全面勝出。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>核心設計是把「回應何時開始準備」（由 intent readiness detector 決定）與「何時開口」（由 VAP 決定）<strong>解耦</strong>，兩條時間線各用最適合的模型。</li>
+      <li>相對 no-filler（2.45 秒），初始延遲降到 1.15 秒；但比 fixed-filler（0.94 秒）慢 0.21 秒，換來 initial-to-main gap 從 0.74 縮到 0.43 秒（中位數 0.57 → 0.16）。</li>
+      <li>我從 U 值算出 gap 差異的 common-language effect size 約 74.5%，論文只給了 p 值。</li>
+      <li><strong>論文沒有報告「使用者說完到主回應開始」的絕對延遲</strong>，而缺的正是前置回應本身的說話時長——這恰好是兩個條件最可能不同的地方，因此淨效益無法驗證。</li>
+      <li>前置回應失敗率 7.97%（20/251），其中一半是 FRAGMENT（10 字硬上限造成的截斷），真正會誤導使用者的 SLOT MISMATCH 只有 0.40%——安全性約束確實有效。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

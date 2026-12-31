@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse-Hessian Regularization for Continual Learning in ASR · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Inverse-Hessian Regularization for Continual Learning in ASR
+  date: 2026-10-29
+  category: research/papers
+  visibility: public
+  tags: asr, speech, continual-learning, model-merging
+  summary: CL 做 ASR 時，不要把 fine-tune 的更新量平均掉，而是乘上舊任務的 inverse Hessian 把它「轉向」到舊任務不敏感的方向，再把長度拉回原本大小——既不忘記也學得動。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-29">2026-10-29</time>
+      <h1 class="article__title">Inverse-Hessian Regularization for Continual Learning in ASR</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2601.14751">arXiv:2601.14751</a> · KU Leuven</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>CL 做 ASR 時，不要把 fine-tune 的更新量平均掉，而是乘上舊任務的 inverse Hessian 把它「轉向」到舊任務不敏感的方向，再把長度拉回原本大小——既不忘記也學得動。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>兩個 benchmark 都勝過所有 memory-free baseline：Exp.1 Avg WER 13.32（BWT −0.1，幾乎零遺忘），Exp.2 7.40（比 FTA 的 8.97 低 17.5%，我驗算過）。</li>
+      <li>我認為真正的關鍵被低調處理了：式 3 把更新量重新正規化成原長度的 τ 倍，所以 τ=1 時<strong>步長完全不縮、只換方向</strong>。FTA 的病根正是 1/t 把步長縮死。可惜 ablation 沒把「轉向」和「不縮短」拆開驗。</li>
+      <li>Ablation 拆得乾淨：IHR 機制本身貢獻 −1.53 WER（佔總增益 86%）；「只存最近一個任務的 Hessian」零代價（−0.01），純賺 O(t) → O(1) 儲存；最後那點殘餘遺忘靠非 linear 參數的 1/t 平均清掉。</li>
+      <li>敘述上有幾處該收斂：5.2 說「best overall」但 Exp.2 的 ER（6.43）仍勝 IHR（7.40）；「四個口音最佳」其中 3–AUS 是與 FTA 並列；Exp.1 裡 UOE 與 CLRL-T 兩個 baseline 連天真 fine-tune 都沒贏過。</li>
+      <li>「storage efficient」是指不隨 t 成長。我粗估 Kronecker factors 約 1.2 GB，是模型（187 MB）的 6 倍，比 ER 存的 2000 句還大——IHR 對 ER 的真正優勢是 privacy，不是儲存。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TASTE2: Text-Aligned Speech Modeling and Deployment toward Full-Duplex Voice Interaction · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: TASTE2: Text-Aligned Speech Modeling and Deployment toward Full-Duplex Voice Interaction
+  date: 2026-10-05
+  category: research/papers
+  visibility: public
+  tags: full-duplex, speech, llm, streaming, latency, multi-modal, tts, alignment, audio-pretraining, dataset
+  summary: TASTE2 把「一個 text token 配一個連續 audio latent」改造成可增量運作的對話系統，證明這條路通往 full-duplex 可行，但延遲與風格控制仍未解。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-05">2026-10-05</time>
+      <h1 class="article__title">TASTE2: Text-Aligned Speech Modeling and Deployment toward Full-Duplex Voice Interaction</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.08956">arXiv:2609.08956</a> · National Taiwan University、NVIDIA</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>TASTE2 把「一個 text token 配一個連續 audio latent」改造成可增量運作的對話系統，證明這條路通往 full-duplex 可行，但延遲與風格控制仍未解。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>序列不膨脹，retention 98.2%——但其文字基座 57.3% 是全表最低，絕對正確率反輸 Moshi 與 Llama-Omni。</li>
+      <li>最紮實的發現：Merge 與 Direct 僅差 IF 引入方式卻差 5.8pt，零成本的 task-vector merging 可補回。</li>
+      <li>打斷反應 0.060 s、GPT-4o 3.275，同時 Pause TOR 僅 0.146，全表唯一兼顧「不搶話」與「停得快」。</li>
+      <li>部署 TTFA 2,701 ms，瓶頸在 Agent Speech Generator；backchannel 未實作。</li>
+      <li>Paralinguistic 僅 fast 真正跨策略成立，且 §5.6 與 §5.5 的敘述互相矛盾。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

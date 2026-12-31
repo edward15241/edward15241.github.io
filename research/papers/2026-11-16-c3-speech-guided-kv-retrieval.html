@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C3: Speech-Guided KV Retrieval for Efficient Long-Context SpeechLLM Inference · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: C3: Speech-Guided KV Retrieval for Efficient Long-Context SpeechLLM Inference
+  date: 2026-11-16
+  category: research/papers
+  visibility: public
+  tags: asr, speech, llm, attention, decoding, latency, multi-modal, librispeech, kv-cache
+  summary: 把 KV retrieval 從「為文字設計」改成「為語音設計」——key-space 分群 + 同一 KV head 下 query head 共享 budget + 動態解析度，在緊 budget 下讓長音檔 SpeechLLM 從完全脫軌變成堪用。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-16">2026-11-16</time>
+      <h1 class="article__title">C3: Speech-Guided KV Retrieval for Efficient Long-Context SpeechLLM Inference</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2611.00333">arXiv:2611.00333</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把 KV retrieval 從「為文字設計」改成「為語音設計」——key-space 分群 + 同一 KV head 下 query head 共享 budget + 動態解析度，在緊 budget 下讓長音檔 SpeechLLM 從完全脫軌變成堪用。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>核心失效模式是 retrieval error 會自迴歸累積成 generation drift；論文用 <code>‖õₜ − oₜ‖₂ ≤ (1 − ρₜ)·Dₜ</code> 把設計目標化約成「最大化保留的 attention 質量」。</li>
+      <li>三個 audio attention 性質：query head 集中度不均、相關音訊不連續（摘要任務 78% 的 top-64 注意力落在主頻帶外）、高注意力區域漸進移動。</li>
+      <li>驗算過三項主要統計宣稱（31/32、39/48、λ 消融）皆正確；但 Table 3 內文的 31.93 與表格的 31.98 不一致，應為筆誤。</li>
+      <li>收益排序其實是 <strong>C2 ≫ C3</strong>：C2（共享競爭）貢獻絕大部分改善，而 C2 的概念 concurrent work UNIQUE 已有；C3（動態解析度）只在緊 budget 的長序列生成有效，大 budget 與短答案任務會略退步。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

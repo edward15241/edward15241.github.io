@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRINITY: An Evolved LLM Coordinator · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: TRINITY: An Evolved LLM Coordinator
+  date: 2026-09-10
+  category: research/papers
+  visibility: public
+  tags: llm, interpretability, rl
+  summary: 用 0.6B SLM 加約 10K 參數的 head 當協調者，以 sep-CMA-ES 訓練它在多輪中指派 LLM 與 Thinker / Worker / Verifier 角色，LiveCodeBench 拿下 86.2% 的 SOTA。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-10">2026-09-10</time>
+      <h1 class="article__title">TRINITY: An Evolved LLM Coordinator</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2512.04695">arXiv:2512.04695</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>用 0.6B SLM 加約 10K 參數的 head 當協調者，以 sep-CMA-ES 訓練它在多輪中指派 LLM 與 Thinker / Worker / Verifier 角色，LiveCodeBench 拿下 86.2% 的 SOTA。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>總可訓練參數 19,456，關鍵設計是只取<strong>倒數第二個 output token</strong> 的 hidden state；改用最後一個 token 在 LiveCodeBench 會掉超過 10 分。</li>
+      <li>不用 RL 的理由是目標函數具 block-ε separability，適合對角化方法；REINFORCE 在二元終端 reward 下幾乎學不動（MMLU 只有 0.500）。</li>
+      <li>增益高度集中在 LiveCodeBench。MMLU 幾乎打平（0.92 對 0.92）、RLPR 只贏 0.01，而 RLPR 的 oracle 上界高達 0.61，是「該贏的沒贏」。</li>
+      <li>驗算查出三處數字不一致：Introduction 宣稱的平均 21.9% relative error reduction 無法從 Figure 3 重現；Table 1 有兩列 Average 對不上；A.7.3 內文的 64.14 與 Table 8 的 53.76 矛盾。</li>
+      <li>Figure 15 顯示協調者對不同任務發展出截然不同的偏好（LCB 87.9% 給 GPT-5、MMLU 74.3% 給 Claude），是「協調不等於 routing」最好的證據。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

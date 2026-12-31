@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-Audio-3.0-ASR Technical Report · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Qwen-Audio-3.0-ASR Technical Report
+  date: 2026-09-15
+  category: research/papers
+  visibility: public
+  tags: asr, llm, context-biasing, streaming, rl, audio-pretraining
+  summary: 不是新演算法，而是把多語言／方言、hotword、長上下文、口語順稿、streaming 全部收進同一個 instruction-following 介面，用一個 Qwen MoE checkpoint 取代「一個市場一個模型」的工程整合報告。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-15">2026-09-15</time>
+      <h1 class="article__title">Qwen-Audio-3.0-ASR Technical Report</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.07549">arXiv:2609.07549</a> · Alibaba</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>不是新演算法，而是把多語言／方言、hotword、長上下文、口語順稿、streaming 全部收進<strong>同一個 instruction-following 介面</strong>，用一個 Qwen MoE checkpoint 取代「一個市場一個模型」的工程整合報告。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>架構只改一處：Fun-ASR 的 7B dense decoder 換成 Qwen MoE backbone；encoder／adapter 完全沿用。CTC 退化成「快速索引器」，只供 hotword 與 context 對齊用。</li>
+      <li>五階段訓練。SFT 的參數策略反直覺：<strong>解凍 encoder + adapter，凍結 base LLM 改用 LoRA</strong>。RL 用 GRPO；論文點出<strong>以 WER 為 reward 時 GRPO 等價於 ASR 圈行之有年的 MWER</strong>。</li>
+      <li>最強的是方言（macro CER 16.77 → 9.40，溫州 64 → 14.22）與 hotword（P0 recall 幾乎全部 99%+）。</li>
+      <li><strong>兩處敘述與圖表數字不符</strong>：5.3 節宣稱「所有領域 entity recall 最高」，但 Figure 8 自己的數字顯示 Software &amp; IT、Finance &amp; Business、Government &amp; Education 三處輸給競品；5.6 節只提 faithfulness 接近 cascade，隱去 readability 也輸（3.44 對 3.51）。</li>
+      <li>全篇幾乎沒有 ablation，MoE／RL／cooldown 各自貢獻多少完全不明；AISHELL-1 與 WeNetSpeech-net <strong>輸給自家前代</strong>且未作解釋。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

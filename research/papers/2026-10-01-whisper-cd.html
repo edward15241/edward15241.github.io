@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper-CD: Accurate Long-Form Speech Recognition using Multi-Negative Contrastive Decoding · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Whisper-CD: Accurate Long-Form Speech Recognition using Multi-Negative Contrastive Decoding
+  date: 2026-10-01
+  category: research/papers
+  visibility: public
+  tags: asr, decoding, speech, latency, hallucination
+  summary: 第一篇把 contrastive decoding 用到 ASR 的論文，想法乾淨且 training-free，但實驗部分有四個實質問題，數字不宜直接引用。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-01">2026-10-01</time>
+      <h1 class="article__title">Whisper-CD: Accurate Long-Form Speech Recognition using Multi-Negative Contrastive Decoding</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2603.06193">arXiv:2603.06193</a> · Sungkyunkwan University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>第一篇把 contrastive decoding 用到 ASR 的論文，想法乾淨且 training-free，但實驗部分有四個實質問題，數字不宜直接引用。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>方法：同一個凍結的 Whisper 吃四份輸入——原始音訊加上三種擾動（高斯噪音 10 dB、全靜音 spectrogram、左移 7 秒），把三個負 logit 用 log-sum-exp 合成，再以 (1+α)ℓpos − α·ℓneg 的形式修正 token 分布。三種擾動各自對應一種失敗模式：靜音暴露文字先驗、時間位移打亂段落對齊。</li>
+      <li>動機很強：Whisper 把上一段轉寫當 context 會讓 Large-v3 的 CORAAL WER 暴增逾 190 百分點，baseline 因重複迴圈而出現 208%、520% 這種超過 100% 的 WER。</li>
+      <li>最有說服力的證據是表 4：beam search 在 TED-LIUM 上反而把 WER 從 12.93 推到 17.50 且速度砍半，CD 則兩個資料集都更好、且比 beam search 快 48%。</li>
+      <li><strong>驗算發現：主結果表的 CD 列是逐資料集挑最佳 α 拼出來的</strong>（CORAAL 用 1.0、Earnings22 用 0.5、TED-LIUM 用 1.5），論文從未聲明；另有兩處結論被自己的表 2、表 3 推翻。</li>
+      <li><strong>最大的洞：最該做的對照組「關掉 context passing」沒做</strong>，而從論文自己的數字反推，該對照組在 Large-v3 上約為 18.8，遠優於本文方法的 45.77。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

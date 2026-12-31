@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition
+  date: 2026-11-13
+  category: research/papers
+  visibility: public
+  tags: asr, llm, speech, lora, decoding
+  summary: 既有 LLM-based 多人 ASR 要嘛不給 prompt、要嘛只給一句任務說明；本文用 Separator + 每位說話人一條 serialized CTC 產生「隨輸入而變的草稿 prompt」(SOP) 餵給 LLM，兩人、三人情境都勝過自家 SOT baseline，三人進步特別大。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-13">2026-11-13</time>
+      <h1 class="article__title">Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2509.04488">arXiv:2509.04488</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>既有 LLM-based 多人 ASR 要嘛不給 prompt、要嘛只給一句任務說明；本文用 Separator + 每位說話人一條 serialized CTC 產生「隨輸入而變的草稿 prompt」(SOP) 餵給 LLM，兩人、三人情境都勝過自家 SOT baseline，三人進步特別大。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>切入角度是 prompt 而非架構</strong>：SOP 與傳統 task prompt 的差別在於「保留了與重疊語音的對齊關係，而不只是定義任務」。這是本文唯一但乾淨的新穎性。</li>
+      <li><strong>三階段訓練</strong>：(1) SOT 微調（LoRA 事後 merge 進 LLM）→ (2) 訓 Separator + CTC 抽 SOP → (3) 另加一組 LoRA 做 SOP 適配、其餘凍結。本文明言單階段訓練效果不佳、且 CTC 與 decoder 同訓會互相傷害。</li>
+      <li><strong>增益集中在三人情境</strong>（我算的相對改善）：兩人 eval 平均 8–14%，三人 eval 平均 17–19%；最佳單點是 3B 的 Clean Libri3Mix 22.0 → 16.5（25%）。3B 在 8/8 欄全勝，<strong>8B 反而 8/8 都輸給 1B</strong>。</li>
+      <li><strong>關鍵 ablation</strong>：拿掉 mixed speech encoding 只留 SOP，WER 衝到 100% 以上（最高 154%），證明效能不是來自「抄 CTC 答案」。有趣的是模型越大崩得越兇。</li>
+      <li><strong>⚠️ 最該知道的事</strong>：即使加了 SOP，<strong>三人情境仍輸給不用 LLM 的 GEncSep</strong>（Clean eval 16.5 vs 13.1，差 26%）——而 GEncSep 正是本文第一作者的前作。摘要的「significantly improved」是相對自家 baseline，不是絕對 SOTA。</li>
+      <li><strong>⚠️ 我驗算出的問題</strong>：「SOT-CTC 退化」只在兩人情境成立（12/12），三人 noisy 反而 6/6 全部改善，本文的 blank-稀疏解釋無法涵蓋；結論首句「encoder 隱式做了時間重對齊」<strong>沒有任何實驗支持</strong>。</li>
+      <li><strong>⚠️ 結構性批評</strong>：CTC 層數 = 說話人數，等於把 SOT 原本要解決的「說話人數固定」限制又帶了回來，論文完全沒討論。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

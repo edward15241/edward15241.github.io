@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listen to the Latents: Self-Correcting Speech Recognition in Large Audio Language Models Through Hidden-State Interactions · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Listen to the Latents: Self-Correcting Speech Recognition in Large Audio Language Models Through Hidden-State Interactions
+  date: 2026-09-07
+  category: research/papers
+  visibility: public
+  tags: asr, llm, decoding, lm-fusion, error-correction, interpretability
+  summary: LoRA-adapted 的 ASR-LLM 裡，base LLM 還完整存在；比較兩者 hidden state 的 cosine 相似度與 norm 比值，就能找出「語意依賴高」的 token，只對這些 token 做 LLM 修正（Hybrid Search），不加參數、不再訓練。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-07">2026-09-07</time>
+      <h1 class="article__title">Listen to the Latents: Self-Correcting Speech Recognition in Large Audio Language Models Through Hidden-State Interactions</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.02940">arXiv:2609.02940</a> · Carnegie Mellon University、NVIDIA、National Taiwan University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>LoRA-adapted 的 ASR-LLM 裡，base LLM 還完整存在；比較兩者 hidden state 的 cosine 相似度與 norm 比值，就能找出「語意依賴高」的 token，只對這些 token 做 LLM 修正（Hybrid Search），<strong>不加參數、不再訓練</strong>。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>特徵</strong>：<code>AngleFeat</code> = cos(h_ASR-LLM, h_LLM)，<code>MagFeat</code> = norm 比值；取第 10–28 層 top-3 平均。named entity 落在高 AngleFeat + 高 MagFeat 的右上區，且主要由 multi-token word 的 continuation token 驅動。</li>
+      <li><strong>Hybrid Search</strong>：平常 greedy，碰到目標 token 才展開 beam search 並混入 base LLM log-prob，共識後回退。平均只有 10% token 被展開 → <strong>1.4× greedy 成本</strong>。</li>
+      <li><strong>結果</strong>：接 beam search 上，NE-ER 18.29% → <strong>17.69%</strong>，WER 6.36 → 6.35（McNemar 皆顯著）。對照組 late fusion 崩壞到 WER 9.11。</li>
+      <li><strong>最值得看的 ablation</strong>：<code>τ=0</code>（只用 surface form 鎖定 multi-token 詞）守不住 WER → hidden-state 特徵不是裝飾。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

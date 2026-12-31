@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balancing ASR and diarization in end-to-end LLMs for multi-talker speech recognition · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Balancing ASR and diarization in end-to-end LLMs for multi-talker speech recognition
+  date: 2026-12-04
+  category: research/papers
+  visibility: public
+  tags: asr, speech, llm, hallucination
+  summary: 在只有約 212 小時真實會議資料的前提下，用 dual-encoder、temporal interleaving、length-aware speaker ID loss、adaptive ASR loss mask 四招，讓 0.7B 的 end-to-end LLM 在 speaker attribution 上打贏 cascaded pipeline 與 7B 的 end-to-end 對手。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-04">2026-12-04</time>
+      <h1 class="article__title">Balancing ASR and diarization in end-to-end LLMs for multi-talker speech recognition</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2606.13095">arXiv:2606.13095</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>在只有約 212 小時真實會議資料的前提下，用 dual-encoder、temporal interleaving、length-aware speaker ID loss、adaptive ASR loss mask 四招，讓 0.7B 的 end-to-end LLM 在 speaker attribution 上打贏 cascaded pipeline 與 7B 的 end-to-end 對手。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>Adaptive loss mask 是效益最大的單一設計</strong>：overlap 區的 token 標籤本質不可學（人耳也聽不清），遮掉它們後 CER 反而相對改善 6.7–10.0%、cpCER 改善 5.5–9.1%。ablation 中它的影響力遠超其他三項。</li>
+      <li><strong>Temporal interleaving 勝過 time-wise / feature-wise concatenation</strong>：平均 Δcp 2.92 對 3.69 對 4.52，三個評估集全勝。N=1 的 frame-level 交錯則完全不收斂。</li>
+      <li><strong>Δcp（cpCER 減 CER）這個自訂指標很好用</strong>：它把 ASR 與 diarization 能力解耦，一眼看出 VibeVoice-ASR（7B，Δcp 7.82）與 SpeakerLM-212h（Δcp 13.59）是「字聽得出、人分不清」。</li>
+      <li><strong>驗算發現的表述落差</strong>：「outperforms SpeakerLM 212h」只在 cpCER／Δcp 成立，純 CER 輸 4.98；與 7638h 版「comparable Δcp」實為 1.7–2.3 倍；「reducing input length by 75%」實際總長只減 37.5%。</li>
+      <li><strong>低資源的定義要打折</strong>：Stage 2／3 仍依賴未公開的 4,000 小時內部兩人對話語料，「低」只指最終階段的 212 小時真實會議資料。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X2Streaming-ASR: Wait When Uncertain, Emit When Ready for Streaming ASR · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: X2Streaming-ASR: Wait When Uncertain, Emit When Ready for Streaming ASR
+  date: 2026-10-15
+  category: research/papers
+  visibility: public
+  tags: asr, streaming, latency, rl, reward-design, llm, decoding, alignment
+  summary: 把 streaming ASR 拆成「何時輸出」與「輸出什麼」兩件事，再用 character-level GRPO 搭配 commit-segment 的 credit assignment 直接優化 latency 與正確率，使 mean commit latency 從數百毫秒壓到數十毫秒。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-15">2026-10-15</time>
+      <h1 class="article__title">X2Streaming-ASR: Wait When Uncertain, Emit When Ready for Streaming ASR</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.08672">arXiv:2609.08672</a> · X Square Robot</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把 streaming ASR 拆成「何時輸出」與「輸出什麼」兩件事，再用 character-level GRPO 搭配 commit-segment 的 credit assignment 直接優化 latency 與正確率，使 mean commit latency 從數百毫秒壓到數十毫秒。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>架構基於 Voxtral Realtime，但丟掉 global delay τ，改由模型每 80 ms 自行決定 wait 或 emit，single-pass hard commit、不做事後修正。</li>
+      <li>三階段訓練：Stage 1 建立 streaming 辨識能力、Stage 2 用它 probe commit time 做 warm-start、Stage 3 用 GRPO 精修 commit policy。</li>
+      <li>十個中英測試集上 mean latency 全場最低（中文 32–109 ms、英文 12–85 ms），P95 240–480 ms，比最接近的 Confucius4-R2T2 Speed 快 2.4–17 倍。</li>
+      <li>最關鍵的 ablation：把 credit unit 從 commit segment 換成整句，latency 立刻從 32 ms 惡化到 346 ms —— 真正解決問題的是 credit assignment 的粒度，不是 RL 本身。</li>
+      <li>準確率非全面領先：AISHELL-2 與 WenetSpeech Meeting 上落後 Paraformer / Zipformer，論文敘述略為寬鬆。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

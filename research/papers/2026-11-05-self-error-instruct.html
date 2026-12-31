@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Error-Instruct: Generalizing from Errors for LLMs Mathematical Reasoning · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Self-Error-Instruct: Generalizing from Errors for LLMs Mathematical Reasoning
+  date: 2026-11-05
+  category: research/papers
+  visibility: public
+  tags: llm, dataset, data-augmentation, error-correction, lora, peft
+  summary: 與其針對單一錯題生資料，不如先把 bad cases 歸納成 error type 再分類合成，並用 one-shot learning 篩資料——只留 5%（1,500 筆）就勝過用全部 30,000 筆訓練。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-05">2026-11-05</time>
+      <h1 class="article__title">Self-Error-Instruct: Generalizing from Errors for LLMs Mathematical Reasoning</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2505.22591">arXiv:2505.22591</a> · The Chinese University of Hong Kong</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>與其針對單一錯題生資料，不如先把 bad cases 歸納成 error type 再分類合成，並用 one-shot learning 篩資料——只留 5%（1,500 筆）就勝過用全部 30,000 筆訓練。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>四步流程：抽 bad case → GPT-4o 生 error keyphrase 並分群 → 依 error type 合成新題 → one-shot 篩選，迭代三輪。</li>
+      <li>篩選準則是「能解開 bad case 且不弄壞 good case」；只用 bad case 會變差。</li>
+      <li>三模型平均 EM 增益 +1.72 / +24.94 / +0.98，但 Qwen 那筆基準異常低，增益多半來自格式對齊而非推理。</li>
+      <li>最穩的貢獻其實是 data selection：比隨機高 1.3–2.4 點、比 LESS 約高 1.5 點、比全量高 0.7–1.4 點。</li>
+      <li>我驗算後發現三處敘述與表格數字不符。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

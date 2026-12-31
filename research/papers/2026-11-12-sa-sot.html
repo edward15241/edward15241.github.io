@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA-SOT: Speaker-Aware Serialized Output Training for Multi-Talker ASR · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: SA-SOT: Speaker-Aware Serialized Output Training for Multi-Talker ASR
+  date: 2026-11-12
+  category: research/papers
+  visibility: public
+  tags: asr, speech, attention, decoding, librispeech
+  summary: 把 token-level speaker embedding 餵進 t-SOT 的 ASR decoder（SEF）、再加 masked t-SOT 輔助 loss（SAT），可緩解 semantic confusion，multi-talker cpWER 相對降 12.75–22.03%；但 SOTA 的 3.41% 主要靠訓練拉到 500k 步。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-12">2026-11-12</time>
+      <h1 class="article__title">SA-SOT: Speaker-Aware Serialized Output Training for Multi-Talker ASR</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2403.02010">arXiv:2403.02010</a> · ByteDance</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把 token-level speaker embedding 餵進 t-SOT 的 ASR decoder（SEF）、再加 masked t-SOT 輔助 loss（SAT），可緩解 semantic confusion，multi-talker cpWER 相對降 12.75–22.03%；但 SOTA 的 3.41% 主要靠訓練拉到 500k 步。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>問題：t-SOT 把多人標籤交錯成一條，decoder 難分辨哪段才是自己的上下文。</li>
+      <li>三元件皆不增加參數量：SEF、SAT（推論不執行）、SAA（相似度矩陣重加權 self-attention）。</li>
+      <li>自行驗算增量貢獻：SEF 6.08%、SAT 5.01%、SAA 2.20%。SAA 在 test-other-2mix 增益為 0、單人集還退步 0.69%，最具原創性的元件效益最薄。</li>
+      <li>⚠️ Table 1 的 E5 列兩處相對增益算錯：標 38.43% 實為 33.14%、標 47.18% 實為 50.23%。引用請只用絕對值。</li>
+      <li>評估幾乎全在自家模擬資料上，無真實重疊語音，也無 3 人以上實驗。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

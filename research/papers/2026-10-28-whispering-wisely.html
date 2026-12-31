@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whispering Wisely: Smart Subset Selection for ASR Fine-Tuning · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Whispering Wisely: Smart Subset Selection for ASR Fine-Tuning
+  date: 2026-10-28
+  category: research/papers
+  visibility: public
+  tags: asr, dataset, speech
+  summary: 用凍結的 Whisper encoder 把音檔轉成 768 維向量、再用 greedy k-center 挑多樣子集來 fine-tune Whisper-small，在希伯來文與丹麥文上小幅優於隨機抽樣，但優勢只在小預算（500-2000）時穩定成立。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-28">2026-10-28</time>
+      <h1 class="article__title">Whispering Wisely: Smart Subset Selection for ASR Fine-Tuning</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2610.32997">arXiv:2610.32997</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>用凍結的 Whisper encoder 把音檔轉成 768 維向量、再用 greedy k-center 挑多樣子集來 fine-tune Whisper-small，在希伯來文與丹麥文上小幅優於隨機抽樣，但優勢只在小預算（500-2000）時穩定成立。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>小預算時效果一致、大預算時消失</strong>。48 個儲存格中 40 個優於隨機；500-2000 區間 <strong>24/24 全部改善</strong>，5000-15000 只有 16/24，失效的全在希伯來文。但絕對改善最大只有約 1.9 pp（Hebrew 500: WER 42.39 → 40.44）。</li>
+      <li><strong>最有價值的是那個最笨的 baseline</strong>。論文加了 longest-k（只按時長排序取前 k 筆）。我自己算了一下：在希伯來文上，longest-k 就能解釋掉 <strong>55-85%</strong> 的改善幅度；在時長分布窄的丹麥朗讀語料上 longest-k 才失效（1000 樣本時甚至比隨機還差），k-center 的貢獻才獨立。論文只寫了一句「does not dominate longest-k」，沒做這個對比。</li>
+      <li><strong>unique-word 分析有個沒被處理的混淆</strong>。希伯來 k-center 子集的詞彙量是隨機的 2.5×、丹麥只有 1.1×；恰好對應兩語料的時長分布差異。論文自己承認「比較是對齊樣本數而非音訊時長」且「unique-word 數依賴子集包含的語音與文字量」，卻沒把兩句話連起來。</li>
+      <li><strong>承諾過的全資料 baseline 沒做</strong>。論文說選 20,000 就是為了還能全部跑完做對照，但三張圖表都停在 15000，沒有任何 20000 的 WER/CER；且 Figure 5 四條曲線在 15000 仍明顯下降、毫無趨緩。</li>
+      <li><strong>Table 3 有三個格子的改善／劣化標示是錯的</strong>（皆在 Danish/Euclidean 欄，兩個把改善標成劣化、一個反之）。WER/CER 絕對值與 Table 2 一致，結論不受影響，但綠紅標示不該相信。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

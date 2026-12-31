@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevating Robust Multi-Talker ASR by Decoupling Speaker Separation and Speech Recognition · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Elevating Robust Multi-Talker ASR by Decoupling Speaker Separation and Speech Recognition
+  date: 2026-11-12
+  category: research/papers
+  visibility: public
+  tags: asr, speech, denoise, dataset, ssl, librispeech
+  summary: separation frontend 夠強之後，ASR backend 就不該再訓在噪聲語音上；把兩階段完全解耦、backend 只用乾淨語音，即可在 Libri2Mix 5.1%、SMS-WSJ 7.60%/5.74%、LibriCSS 2.92% cpWER 上全面拿下 SOTA。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-12">2026-11-12</time>
+      <h1 class="article__title">Elevating Robust Multi-Talker ASR by Decoupling Speaker Separation and Speech Recognition</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2503.17886">arXiv:2503.17886</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>separation frontend 夠強之後，ASR backend 就不該再訓在噪聲語音上；把兩階段完全解耦、backend 只用乾淨語音，即可在 Libri2Mix 5.1%、SMS-WSJ 7.60%/5.74%、LibriCSS 2.92% cpWER 上全面拿下 SOTA。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>全文實驗變數只有一個：backend 的訓練資料。而且要的不是「乾淨」，是「與 frontend 回歸目標對齊的乾淨」：direct-path AM 優於同樣乾淨的 WSJ AM。</li>
+      <li>論文自己漏掉的亮點：Oracle direct-path 這個常被引用的「理論上限」被從 6.16 拉到 5.23，相對 15.1%。</li>
+      <li>我由 Table 5/6 重建了 Fig 2/3 全部 24 格：決定成敗的是 SNR 而非 T60，低 SNR 幾乎全軍覆沒。</li>
+      <li>⚠️ 兩處問題：Fig 3b 最大改善論文稱 20.5%，重建僅 13.69%；TF-CrossNet 在 Table 2 的 1-ch WER 其實輸給 TF-GridNet。</li>
+      <li>最弱一環是 Libri2Mix 的 SOTA 對比：本文系統有 frontend 加 SSL，前 SOTA 兩者皆無。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

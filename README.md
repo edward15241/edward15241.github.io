@@ -13,6 +13,7 @@
 index.html              首頁
 research/               研究筆記（以主題為單位，各有 landing page）
   voice-agent/
+  papers/               論文心得
 weekly/
   tech/<年>/            科技週報（由定期工作自動發布）
   japanese/<年>/        日文週報
@@ -55,6 +56,7 @@ summary: 一句話摘要
 ```
 scripts/build.py           重建導覽列與所有列表，並檢查站內連結
 scripts/import_weekly.py   把外部來源的週報 HTML 轉成站內頁面
+scripts/import_paper.py    把論文速覽批次轉成 research/papers/ 的心得頁
 scripts/shell.py           文章頁面外殼（上面兩支共用）
 ```
 

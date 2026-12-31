@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech
+  date: 2026-11-13
+  category: research/papers
+  visibility: public
+  tags: asr, llm, rl, reward-design, data-augmentation, lora, tts, hallucination
+  summary: MLC-SLM 2026 Task 1 的比賽系統——模組化 diarization（人數固定 2）切好音訊，再用 full SFT → 合成語音 LoRA → GRPO RL 三階段適配的 Qwen3-ASR-1.7B 轉寫。dev tcpMER 30.53 → 23.70，eval 17.97。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-13">2026-11-13</time>
+      <h1 class="article__title">Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2607.08208">arXiv:2607.08208</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>MLC-SLM 2026 Task 1 的比賽系統——模組化 diarization（人數固定 2）切好音訊，再用 full SFT → 合成語音 LoRA → GRPO RL 三階段適配的 Qwen3-ASR-1.7B 轉寫。dev tcpMER 30.53 → 23.70，eval 17.97。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>Ablation 說了真話</strong>：full SFT 吃掉 <strong>91%</strong> 的增益（−6.23），23 萬筆 TTS 合成資料只買到 −0.52，GRPO 只買到 −0.08。</li>
+      <li><strong>⚠️ 我驗算的最大發現</strong>：headline 的 6.83 點有 <strong>3.96 點（58%）</strong> 來自單一語言 Urdu 的崩潰被修好（base 102.84 → 19.77，典型幻覺迴圈）。扣掉 Urdu 真實增益只有 <strong>3.02 點</strong>，中位數看是 2.03 點。</li>
+      <li><strong>⚠️ 連帶翻轉的印象</strong>：含 Urdu 時 Qwen base（30.53）看似輸給 Whisper-large-v3（29.94）；扣掉後是 <strong>26.92 vs 29.22，Qwen base 其實明顯更強</strong>。</li>
+      <li><strong>⚠️ GRPO 在數學上退化</strong>：K=2 時 advantage 恆為 ±1（與 reward 差距無關），整套 graded reward 被壓成二元偏好訊號；reward 又 clip 到 [0,1]，導致「兩個候選都很糟」時零梯度。0.08 點的增益完全符合這個分析。</li>
+      <li><strong>可直接抄的配方</strong>：LoRA 插 text decoder 全 28 層 q/k/v/o（112 模組，r=64、α=128），<strong>只額外解凍 audio projector proj1/proj2、凍住 audio encoder</strong>；以及三條 hallucination 偵測規則（length ratio &gt; 2.0、unique-token ratio &lt; 0.5、repeated 3-gram）——後者不做 RL 也能當推論時的 output filter。</li>
+      <li><strong>⚠️ 全文沒有任何 DER 數值</strong>，但動機建立在「diarization 錯誤會被 recognizer 繼承」上；Introduction 宣稱核心是「耦合的 SD+ASR」，Conclusion 卻把它列為 future work。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

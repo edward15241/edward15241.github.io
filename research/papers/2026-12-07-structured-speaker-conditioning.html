@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR
+  date: 2026-12-07
+  category: research/papers
+  visibility: public
+  tags: asr, speech, llm, rl, lora, peft
+  summary: 把 diarization 條件從 DiCoW 的「四狀態（STNO）壓縮」升級成「每條 track 的時序歷史 + 目標對干擾者的二階/三階關係 + session 聲紋身分」，再用「對角 FiLM + rank-8 跨通道低秩」取代純對角調變，只加 1.46M 條件參數就能穩定降低 cpER。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-07">2026-12-07</time>
+      <h1 class="article__title">Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2611.16371">arXiv:2611.16371</a> · University of Science and Technology of China</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把 diarization 條件從 DiCoW 的「四狀態（STNO）壓縮」升級成「每條 track 的時序歷史 + 目標對干擾者的二階/三階關係 + session 聲紋身分」，再用「對角 FiLM + rank-8 跨通道低秩」取代純對角調變，只加 1.46M 條件參數就能穩定降低 cpER。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>TCRE</strong>：STNO 的連乘聚合會抹掉「幾個人在吵」「誰跟誰交棒」。改成先各自編碼 track 歷史再算關係。關鍵發現是<strong>二階項單獨加上去反而退步（0.62% &lt; STNO-FiLM 的 1.14%），要補上三階（distinct-interferer-pair）才跳到 2.84%</strong>。</li>
+      <li><strong>CLRM</strong>：加寬對角生成器（2.23M → 0.92%）沒用；加一條 rank-8 跨通道支路（+0.30M → +1.06 pp）才有用。frozen-core 介入證明模型確實依賴 core <strong>隨條件變化</strong>，不只是多一條固定投影。</li>
+      <li><strong>RSC</strong>：乾淨 activity 下只值 3.67%，但在 <strong>target miss / track swap</strong> 下躍升到 13–18%；全重疊目標那組相對 activity-only 降 10.09%。</li>
+      <li><strong>完整系統</strong>：FireRedAudio + SSC + GSPO，in-domain 平均相對 DiCoW 降 17.9%、相對 MOSS-TD 降 17.3%，三個未見領域也較低。</li>
+      <li><strong>我重算了全部表格</strong>：mean RER 全部對得上（±0.02 內）。但找到<strong>四筆內文與表格不一致</strong>。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

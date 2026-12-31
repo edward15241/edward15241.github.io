@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pushing the Boundaries of Streaming Multi-Speaker ASR: A Systematic Study of Architectural Trade-offs · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Pushing the Boundaries of Streaming Multi-Speaker ASR: A Systematic Study of Architectural Trade-offs
+  date: 2026-09-15
+  category: research/papers
+  visibility: public
+  tags: asr, speech, streaming, decoding
+  summary: NVIDIA 用同一對開源模型（Nemotron Speech streaming ASR + streaming Sortformer v2.1）衍生出四種 streaming 多語者 ASR 架構做受控對照，並提出 PI-DTW 解決 SOT 訓練資料的 label permutation 錯位。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-15">2026-09-15</time>
+      <h1 class="article__title">Pushing the Boundaries of Streaming Multi-Speaker ASR: A Systematic Study of Architectural Trade-offs</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.10265">arXiv:2609.10265</a> · NVIDIA</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>NVIDIA 用<strong>同一對開源模型</strong>（Nemotron Speech streaming ASR + streaming Sortformer v2.1）衍生出四種 streaming 多語者 ASR 架構做受控對照，並提出 <strong>PI-DTW</strong> 解決 SOT 訓練資料的 label permutation 錯位。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>四格分類軸：<strong>多實例 × 是否需微調</strong> → (a) Cascaded、(b) Masked Input、(c) SOT、(d) Diarization Conditioning。</li>
+      <li>結論明確：<strong>SSA（diarization conditioning）十個欄位全勝</strong>，avg cpWER 16.18（oracle）／23.36（diar），比第二名 WL-SOT 相對低 43.5%；Cascaded 最差。</li>
+      <li><strong>PI-DTW</strong> 用 permutation-invariant 的 DTW 同時對齊語者與字，並加一個以字元數為 proxy 的 speaker frequency cost 來處理「一人主導對話」的情況；複雜度 O(P·K·T)，所有 permutation 批次並行。</li>
+      <li>單語者代價：<strong>SSA 幾乎零退化</strong>——我驗算後發現 0.28 的平均差距幾乎全來自 Earnings 一個資料集，扣掉後只差 0.009；而 <strong>WL-SOT 崩了</strong>（avg 7.16 → 16.95，LS-clean 惡化 303%）。</li>
+      <li><strong>兩處要注意</strong>：DER 的 Avg 14.33 與四資料集算術平均 15.67 不符（應是 pooled DER，論文未說明）；abstract 宣稱要量化 memory footprint 與 training complexity，但<strong>全文沒有任何一個記憶體或訓練成本數字</strong>，只有一張質性氣泡圖。PI-DTW 本身也完全沒有 ablation。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

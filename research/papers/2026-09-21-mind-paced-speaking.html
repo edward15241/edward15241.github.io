@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models
+  date: 2026-09-21
+  category: research/papers
+  visibility: public
+  tags: llm, speech, latency, streaming, multi-modal, decoding
+  summary: 用兩個共用同一組權重、各自獨立跑的 LLM 分工（Formulation Brain 只產 CoT，Articulation Brain 只產回應），讓思考與說話真正並行；對各自而言格式仍是標準 TBS，所以不必重新預訓練。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-21">2026-09-21</time>
+      <h1 class="article__title">Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2510.09592">arXiv:2510.09592</a> · StepFun</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>用兩個共用同一組權重、各自獨立跑的 LLM 分工（Formulation Brain 只產 CoT，Articulation Brain 只產回應），讓思考與說話真正並行；對各自而言格式仍是標準 TBS，所以不必重新預訓練。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>Articulation Brain 每步重建 context（think 段夾在 response 段前面且持續變長）；Formulation Brain 看不到已經講出去的話（Fig 3 確認）。</li>
+      <li>think-incomplete SFT：訓練時只保留前 L 步 CoT，逼模型憑半截推理作答。</li>
+      <li>最乾淨的結果：thkfirst 在 URO-Bench 四個區塊全勝 tbs，延遲還砍 89.5%——論文卻沒把它當主結果寫。</li>
+      <li>⚠️ Spoken-MQA 總 Avg 裡算術只佔約 12%，spkfirst 算術掉 11.7 分被稀釋成 0.2 分。</li>
+      <li>⚠️「dual-brain 勝過 interleaved」只比 Mini-Omni-Reasoner（不同 backbone，數字引自 [15]），不是控制實驗。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

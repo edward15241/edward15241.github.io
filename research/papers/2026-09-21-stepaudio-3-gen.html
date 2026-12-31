@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StepAudio 3 Gen Technical Report · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: StepAudio 3 Gen Technical Report
+  date: 2026-09-21
+  category: research/papers
+  visibility: public
+  tags: tts, speech, llm, audio-pretraining, rl, multi-modal
+  summary: 把音訊做成 12.5 Hz、16×2048 的 RVQ token，LLM 只吐第一層 codebook，一個四層小模型沿深度軸補完其餘 15 層，全程在離散碼空間生成、不用 diffusion；再用零初始化 RVQ Adaptor 與分階段 detach，在接上音訊的同時保住文字能力。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-21">2026-09-21</time>
+      <h1 class="article__title">StepAudio 3 Gen Technical Report</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.12945">arXiv:2609.12945</a> · StepFun</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把音訊做成 12.5 Hz、16×2048 的 RVQ token，LLM 只吐第一層 codebook，一個四層小模型沿深度軸補完其餘 15 層，全程在離散碼空間生成、不用 diffusion；再用零初始化 RVQ Adaptor 與分階段 detach，在接上音訊的同時保住文字能力。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>Tokenizer 把語意與聲學融合後「一起量化」，每層 code 都帶兩種資訊；decoder 全 causal、無 look-ahead。自行換算：每 frame 80 ms、位元率約 2.2 kbps。</li>
+      <li>干擾感知四階段：Stage 1 凍結 backbone + 零初始化 adaptor（文字漂移嚴格為零）→ Stage 3 detach code predictor → Stage 4 才接回並把 λ 由 1.0 降到 0.1。</li>
+      <li>Table 4 的九個 AVG 與 Fig 2b／3b 的所有場次加總我都驗算過，全部吻合；Fig 2／3 裡對手的分數只存在於圖中，已轉圖判讀。</li>
+      <li>⚠️ Table 3 缺「訓練音訊之前」那一列，「保住幾成」無從判斷；baseline 又同時少了 adaptor 與一個階段，是複合消融。</li>
+      <li>⚠️ 摘要宣稱的 vocal / music / sound / vibe speech 能力，§6 只有散文，零量化評測。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

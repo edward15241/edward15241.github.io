@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter-Efficient Continual Learning for Automatic Speech Recognition · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Parameter-Efficient Continual Learning for Automatic Speech Recognition
+  date: 2026-10-29
+  category: research/papers
+  visibility: public
+  tags: asr, speech, continual-learning, model-merging, peft, lora
+  summary: 把每層權重做 SVD 切成 head／tail，只在低能量的 tail 裡學一個近似旋轉，head 完全凍結；新任務來時新舊旋轉再做 weight averaging——用 8.9M 可訓練參數在 OWSM 上做 PECL，兩個 benchmark 的 Average WER 都最低。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-29">2026-10-29</time>
+      <h1 class="article__title">Parameter-Efficient Continual Learning for Automatic Speech Recognition</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2606.09342">arXiv:2606.09342</a> · KU Leuven</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把每層權重做 SVD 切成 head／tail，<strong>只在低能量的 tail 裡學一個近似旋轉</strong>，head 完全凍結；新任務來時新舊旋轉再做 weight averaging——用 8.9M 可訓練參數在 OWSM 上做 PECL，兩個 benchmark 的 Average WER 都最低。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>前身 SSVD 改的是 top-k singular directions，本文翻成 bottom-k。Ablation 顯示<strong>光是這個「翻面」就值 25 個 WER 點</strong>（19.16 vs 44.49），是整個方法最關鍵的一步；averaging 只值 0.83。</li>
+      <li>最有資訊量的對照其實是 MiLoRA：它<strong>也</strong>偏好最小的 singular directions，但只當初始化、不加硬性約束，結果 BWT −39.6（倒數第二差）。同樣的直覺，有約束與沒約束差了 28 個 WER 點。論文只用一句話帶過。</li>
+      <li>我把表拆成新／舊任務後發現：<strong>CSSVD 的優勢幾乎 100% 來自「不忘」，它在新任務上是 PECL 方法裡的倒數第二名</strong>（Exp.1 新任務均 24.5，只贏 SSVD）。Average WER 五欄裡有三欄是舊任務，指標結構上就偏向保守方法。</li>
+      <li><strong>找到一處明確的數字不一致</strong>：Exp.1 的 Initial model 那列，五個 WER 平均是 23.92，論文印 22.48（差 1.44，是其他所有列誤差的 70 倍）。次要一處：Exp.2 的 LoRA 我算 74.38、論文印 74.70。兩處都不影響結論。另外式 (2) 末項把 V 的轉置誤植為 U 的轉置。</li>
+      <li>跟同批讀的 Inverse-Hessian Regularization for Continual Learning in ASR 是同一組作者，共享同一個設計哲學：<strong>遺忘是「走錯方向」而非「走太遠」，所以只改方向、不改幅度</strong>（IHR 重新正規化步長；CSSVD 用近似正交的旋轉保持 tail 能量）。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

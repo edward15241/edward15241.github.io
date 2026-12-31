@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolACE: Winning the Points of LLM Function Calling · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: ToolACE: Winning the Points of LLM Function Calling
+  date: 2026-10-27
+  category: research/papers
+  visibility: public
+  tags: llm, tool-use, dataset
+  summary: 一條全自動的 function calling 資料合成 pipeline——先從 pretraining data 長出 26,507 個合成 API（TSS），再用 user/assistant/tool 三個 agent 角色扮演出對話、並以「待訓模型自己的 loss」控制難度（SDG），最後用 rule + model 兩層檢查過濾（DLV）。LLaMA-3.1-8B 用 LoRA 微調後在 BFCL-v3 排第 3（59.22），與 GPT-4-turbo（59.49）/GPT-4o（59.29）同級。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-27">2026-10-27</time>
+      <h1 class="article__title">ToolACE: Winning the Points of LLM Function Calling</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2409.00920">arXiv:2409.00920</a> · University of Science and Technology of China、The Chinese University of Hong Kong</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>一條全自動的 function calling 資料合成 pipeline——先從 pretraining data 長出 26,507 個合成 API（TSS），再用 user/assistant/tool 三個 agent 角色扮演出對話、並以「待訓模型自己的 loss」控制難度（SDG），最後用 rule + model 兩層檢查過濾（DLV）。LLaMA-3.1-8B 用 LoRA 微調後在 BFCL-v3 排第 3（59.22），與 GPT-4-turbo（59.49）/GPT-4o（59.29）同級。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>真正的貢獻是「資料」而非模型：同樣 25k 筆、同 backbone，ToolACE 資料 58.19 vs xLAM 資料 40.51 vs ToolLLM 資料 24.90（BFCL overall）。</li>
+      <li>最關鍵的資料型別是 <strong>Multi-type</strong>（含 non-tool / 缺參數要追問）與 <strong>Parallel</strong>：拿掉前者 irrelevance 從 86.42 崩到 6.99；Dependent / Nested 拿掉幾乎沒差（−0.22 / −1.00）。</li>
+      <li>「用待訓模型自己的 loss 當難度」有效但差距小：自評 59.22 vs 換 Qwen1.5-7B/14B 當評估者 57.61 / 57.67。</li>
+      <li>⚠️ Multi-turn 只有 14.37，明顯落後 GPT-4o-mini（25.75）；論文沒討論。</li>
+      <li>⚠️ Diversity / Complexity / DLV 三個核心 ablation 都只有圖、沒有數字；API cluster 的分群方法也沒交代。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

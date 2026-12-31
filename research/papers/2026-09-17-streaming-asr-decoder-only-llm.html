@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming Speech Recognition with Decoder-Only Large Language Models and Latency Optimization · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Streaming Speech Recognition with Decoder-Only Large Language Models and Latency Optimization
+  date: 2026-09-17
+  category: research/papers
+  visibility: public
+  tags: asr, streaming, llm, attention, decoding, latency, alignment
+  summary: 用 MoChA 當 read/write 決策器把語音切段、與文字 token 交錯餵進 decoder-only LLM，做到串流 ASR；再加 minimal latency training 把平均發字延遲砍掉 62.5%。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-17">2026-09-17</time>
+      <h1 class="article__title">Streaming Speech Recognition with Decoder-Only Large Language Models and Latency Optimization</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2601.22779">arXiv:2601.22779</a> · iFLYTEK、University of Science and Technology of China、Shaanxi Normal University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>用 MoChA 當 read/write 決策器把語音切段、與文字 token 交錯餵進 decoder-only LLM，做到串流 ASR；再加 minimal latency training 把平均發字延遲砍掉 62.5%。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>交錯序列（語音段／字／語音段／字）讓串流完全落在 LLM 原生自回歸格式裡，不用改架構、可與非串流共用同一組權重。</li>
+      <li>CER：AISHELL-1 串流 5.1%、AISHELL-2 串流 5.5%，皆優於自行復現的 BESTOW（5.3 / 5.6）。</li>
+      <li>延遲：平均 16 → 6 frames（640 → 240 ms），CER 只從 5.4 升到 5.5。62.5% 驗算無誤。</li>
+      <li>Ablation 交叉比對後可見：拿掉 Qwen 預訓練權重後（6.5 / 7.2）反而輸給普通 encoder-decoder baseline（5.9 / 6.1）——效能主要來自預訓練 LLM，不是新架構。</li>
+      <li>無 minLT 時延遲（16 frames）其實略遜於 baseline（15 frames），論文未提。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

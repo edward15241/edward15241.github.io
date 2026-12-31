@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy ASR 3.0 Technical Report · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Hy ASR 3.0 Technical Report
+  date: 2026-11-19
+  category: research/papers
+  visibility: public
+  tags: asr, llm, speech, context-biasing, audio-pretraining, ssl, rl, reward-design, knowledge-distillation, code-switching
+  summary: 以 Hy3 LLM 為 decoder 的 offline ASR，靠「資料效率導向的 pre-training ＋ 三專家 RL 再用 multi-teacher on-policy distillation 合一」拿下中／英／粵及 13 個漢語方言群的最低 aggregate error rate，主打 external context 與 intra-utterance 兩條 context biasing 路線。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-19">2026-11-19</time>
+      <h1 class="article__title">Hy ASR 3.0 Technical Report</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2611.14908">arXiv:2611.14908</a> · Tencent</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>以 Hy3 LLM 為 decoder 的 offline ASR，靠「資料效率導向的 pre-training ＋ 三專家 RL 再用 multi-teacher on-policy distillation 合一」拿下中／英／粵及 13 個漢語方言群的最低 aggregate error rate，主打 external context 與 intra-utterance 兩條 context biasing 路線。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>準確率</strong>：public benchmark 中文 4.64 / 英文 5.22 / 方言 4.80（粵語單獨 5.06），相對最強競品 RERR 約 2.7% / 3.0% / 11.9%；internal benchmark 的增益大得多（14–21%）。</li>
+      <li><strong>資料效率才是亮點</strong>：只用 50% 資料得到更好結果；把 continued pre-training 的分布拉近 SFT 後，<strong>SFT 資料可降到 1/10</strong> 仍維持效能。</li>
+      <li><strong>訓練配方</strong>：iterative HuBERT-style encoder（Best-RQ 開局＋RVQ 多層級目標）→ ROVER 多系統偽標 pre-training → SFT 迭代偽標 → 三個 domain expert 各自 RL → MOPD 合一 → Model-Behavior RL 收尾。</li>
+      <li><strong>Context</strong>：intra-utterance recall 61.88%（+7.24 pp）、dialogue QA 83.94%（+1.74 pp）。<strong>但 hotword 與 summary 兩種格式一個數字都沒有，且全篇沒有任何「有／無 context」的 ablation</strong>。</li>
+      <li><strong>已驗算</strong>：所有 RERR 與 aggregate 重算後與內文一致；aggregate 為各 subset <strong>未加權算術平均</strong>，會放大 AliMeeting far 這類高誤差欄的影響。另發現 <strong>Figure 1 把 Table 4 的「Low-volume &amp; Noisy」誤標為「Whispered speech」</strong>（數字相同、標籤不符）。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

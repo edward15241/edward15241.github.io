@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction
+  date: 2026-10-01
+  category: research/papers
+  visibility: public
+  tags: agent, full-duplex, llm, speech, rl, knowledge-distillation, multi-modal, latency, alignment, safety, tool-use
+  summary: 3.1 把即時語音助理從「低延遲」推向「可靠地做事」，真正可移植的貢獻是可自我演化的可執行訓練環境與固定優先序的 reward，而不是模型架構。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-01">2026-10-01</time>
+      <h1 class="article__title">Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2609.25176">arXiv:2609.25176</a> · Alibaba</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>3.1 把即時語音助理從「低延遲」推向「可靠地做事」，真正可移植的貢獻是可自我演化的可執行訓練環境與固定優先序的 reward，而不是模型架構。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>方法：Core-Cocktail SFT + M2-OPD（兩條 on-policy distillation）打底；Act 層用三道 gate 的可執行環境，配 dialogue / milestone / turn 三種粒度的 GRPO rollout。</li>
+      <li>Reward 採硬性檢查順序——資料庫狀態 → write 路徑 → 行為斷言；品質 judge 可以否決軌跡，但不能推翻執行檢查。這是全文最值得抄的設計。</li>
+      <li>最大實測進步在「不該說話時閉嘴」：背景語音誤應答率 73% → 13%，中文多輪攻擊成功率 80.5% → 26.0%。</li>
+      <li>多語 +6.4 點主要是補 ar / th / vi 三語的破洞，不是全面提升；MMAU、BBA、ArgAcc、Pass@1 都有論文未提及的小幅退步，duplex 則有「接話慢 0.38 秒」的未承認取捨。</li>
+      <li>驗算發現表 6 的 T-Voice Overall 與三領域數字對不上（且只有 Qwen 兩列對不上），而該欄正是摘要引用的 78.4% → 82.0%。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

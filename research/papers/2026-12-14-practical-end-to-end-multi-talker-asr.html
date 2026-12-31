@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Improving Practical Aspects of End-to-End Multi-Talker Speech Recognition for Online and Offline Scenarios · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Improving Practical Aspects of End-to-End Multi-Talker Speech Recognition for Online and Offline Scenarios
+  date: 2026-12-14
+  category: research/papers
+  visibility: public
+  tags: asr, streaming, latency, speech
+  summary: 在 SOT / tSOT 框架上疊三個實務改良（single-channel CSS 前端、cascaded encoder 兩段式輸出、segSOT 序列化順序），把 multi-talker ASR 的 latency ↔ accuracy 取捨攤開來量化；工程價值高於理論新意。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-14">2026-12-14</time>
+      <h1 class="article__title">Improving Practical Aspects of End-to-End Multi-Talker Speech Recognition for Online and Offline Scenarios</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2506.14204">arXiv:2506.14204</a> · Microsoft</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>在 SOT / tSOT 框架上疊三個實務改良（single-channel CSS 前端、cascaded encoder 兩段式輸出、segSOT 序列化順序），把 multi-talker ASR 的 latency ↔ accuracy 取捨攤開來量化；工程價值高於理論新意。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>CSS 前端接進 two-channel encoder</strong>（前半雙分支權重共用、中層相加），參數量零增長。但收益是<strong>重疊率相關</strong>的：OV30/40 改善 8–9%，OV10 反而退步 9.4%、0S 退步 19.5%。</li>
+      <li><strong>Cascaded encoder</strong> 讓同一套權重給兩種延遲：first pass 160ms、second pass 5s，後者比前者好 31%。代價是 causal 層數從 18 砍到 12，streaming 模式因此比純 CT 差 30%。</li>
+      <li><strong>segSOT</strong>（α=5s 切段、β=0.5s 停頓）可讀性最佳、且與 CTC 的單調性偏好相容，但在 cascaded CT 上 WER <strong>退步 13%</strong>，且全文沒有任何可讀性的量化評測。</li>
+      <li><strong>最佳結果</strong>：S2S-segSOT + CSS，Avg SAgWER <strong>9.93%</strong>。Cascaded CT-tSOT (10.22) 以受限延遲達到與純 offline S2S (10.24) 相當的水準。</li>
+      <li>⚠️ <strong>驗算發現</strong>：Table 1 的 Avg. 欄 caption 寫 macro average，但七列算術平均全部偏低 0.33–0.47；擬合出一組固定權重可把七列 Avg. 重現到 ±0.006 → 實際是<strong>詞數加權的 micro average</strong>。此差異足以翻轉 row 4 與 row 6 的名次。另有兩處小瑕疵（「≤1%」實為 1.12%、10.24% 被張冠李戴給 row 4）。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

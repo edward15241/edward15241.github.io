@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards
+  date: 2026-11-23
+  category: research/papers
+  visibility: public
+  tags: asr, llm, streaming, latency, rl, reward-design
+  summary: 在已 SFT 的 streaming speech LLM 上用 RLVR post-train，reward = fixed-role SA-WER 品質分數 × 有界的 onset-delay 折扣，可在不改動模型架構的前提下同時把 SA-WER 從 20.51% 降到 12.70%、onset p50 從 0.906 s 降到 0.320 s。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-23">2026-11-23</time>
+      <h1 class="article__title">Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2611.19136">arXiv:2611.19136</a> · Meta</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>在已 SFT 的 streaming speech LLM 上用 RLVR post-train，reward = fixed-role SA-WER 品質分數 × 有界的 onset-delay 折扣，可在<strong>不改動模型架構</strong>的前提下同時把 SA-WER 從 20.51% 降到 12.70%、onset p50 從 0.906 s 降到 0.320 s。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>場景決定指標</strong>：穿戴裝置的對話 UI 要左右分欄，所以 speaker 必須是固定角色（wearer / partner），不能用可置換的 cp-WER，改用自訂的 fixed-role SA-WER；角色標籤又必須前置，否則得 buffer 整個 turn。</li>
+      <li><strong>SFT 的結構性缺陷</strong>：speaker tag 太稀疏，token-level CE 幾乎不懲罰「漏講者」與「掛錯人」。RL 把 SFT 已有的潛在能力（oracle@8 = 14.61%）轉成 greedy 行為（13.14%），SAE 降幅達 84–94%。</li>
+      <li><strong>品質 reward 不會順便改善延遲</strong>：SA-WER-only RL 的 onset p50 反而比 SFT 略差（0.918 vs 0.906 s），所以延遲必須有自己的 reward。</li>
+      <li><strong>兩個 ablation 正交</strong>：onset buffer <i>b</i> 決定「誰被扣分」（400 ms 最佳），<i>λ</i> 決定「扣多重」（0.2 優於 0.05）。乘法式有界折扣保證延遲最多只能砍掉 16.7% reward。</li>
+      <li><strong>代價</strong>：premature emission 從 2.11% 升到 5.49%，且所有加了延遲 reward 的設定在 partner 歸屬錯誤（SAE₁）上都比 baseline 差——論文未討論這點。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

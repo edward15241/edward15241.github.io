@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech
+  date: 2026-12-23
+  category: research/papers
+  visibility: public
+  tags: full-duplex, agent, tool-use, tts, latency, lora, rl, model-compression, multi-modal, asr
+  summary: 不是端到端 full-duplex 模型，而是模組化 cascade runtime；核心是把 speculative preparation 與 commitment 分離——停頓就先草擬回覆與 TTS，但壓住首個音訊 frame 與有副作用的 tool write，直到 turn 真正確認結束。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-12-23">2026-12-23</time>
+      <h1 class="article__title">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2612.28911">arXiv:2612.28911</a></p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>不是端到端 full-duplex 模型，而是模組化 cascade runtime；核心是把 speculative preparation 與 commitment 分離——停頓就先草擬回覆與 TTS，但壓住首個音訊 frame 與有副作用的 tool write，直到 turn 真正確認結束。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>Epoch 契約</strong>（Table 1）是精華：單一遞增 epoch 同時治理 playback、history、tool write 與背景 ACP 任務；turn gate 讓 invariant 違反從 18 降到 0。</li>
+      <li><strong>四種 dispatch policy</strong>（<code>pure</code> / <code>eager</code> / <code>read_only</code> / <code>write</code>），每輪取最嚴格者，未知工具一律當 write。</li>
+      <li>站得住的第一名是 <strong>FDB v3 pass@1 72.0%</strong>；BBA 96.4% 其實是中段班（最高 98.9%）。</li>
+      <li><strong>0.589s 首音是固定播放閘門的產物</strong>，非系統速度上限（p50/p90 只差 6ms）。</li>
+      <li>Memory Fast：CPU 26.5ms、零 LLM、LoCoMo10 77.08／81.23，但 multi-hop 是結構性弱點。</li>
+      <li><strong>要打折</strong>：FDB v2 第一名所用的 judge 已退役，換 judge 位移 +0.505，是領先幅度的 3.9 倍；τ-Voice 83.4% 為單次、換 backbone、待審。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

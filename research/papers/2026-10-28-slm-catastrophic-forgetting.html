@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyzing Mitigation Strategies for Catastrophic Forgetting in End-to-End Training of Spoken Language Models · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Analyzing Mitigation Strategies for Catastrophic Forgetting in End-to-End Training of Spoken Language Models
+  date: 2026-10-28
+  category: research/papers
+  visibility: public
+  tags: asr, tts, llm, speech, multi-modal, continual-learning, model-merging
+  summary: 把文字 LLM 分三階段（ASR→TTS→SQA）訓成 SLM 會嚴重遺忘，比較 model merging／調弱 LoRA α／experience replay 三種解法，只有 replay 真的有用。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-10-28">2026-10-28</time>
+      <h1 class="article__title">Analyzing Mitigation Strategies for Catastrophic Forgetting in End-to-End Training of Spoken Language Models</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2505.17496">arXiv:2505.17496</a> · National Taiwan University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把文字 LLM 分三階段（ASR→TTS→SQA）訓成 SLM 會嚴重遺忘，比較 model merging／調弱 LoRA α／experience replay 三種解法，只有 replay 真的有用。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>不做任何處理時，文字 QA 從 70.0 掉到 14.3；由 Figure 3 可看出<strong>崩潰幾乎全發生在 TTS 階段</strong>（ASR 階段幾乎無損，TTS 後三個 QA 資料集全趨近 0）。</li>
+      <li>每階段只摻 <strong>0.5%</strong> 舊資料，保留率就從 6–26% 拉到 71–95%。極高的 CP 值。</li>
+      <li>另外兩招幾乎無效 —— 我認為是架構決定的：embedding、LM head、最後 5 層都是全參數訓練，調 LoRA α 根本碰不到它們。</li>
+      <li>Merge + replay 看似再進步，但是不對等交易：T2T 只 +1~2 分，S2S 卻掉 6~12 分。</li>
+      <li>找到兩處不一致：論文說 S2S「只有 replay 超越其他」，但表 1 自己的粗體顯示 Trivia S2S 是 Scaling(α=15) w/R 的 11.2 較高、LLaMA S2S 三方平手；另外 Figure 3 的 IFEval-P w/R 終點我量到 45.8，表 1 卻寫 47.5。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

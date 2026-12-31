@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLASepformer: Efficient Speech Separation with Gated Focused Linear Attention Transformer · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: FLASepformer: Efficient Speech Separation with Gated Focused Linear Attention Transformer
+  date: 2026-09-21
+  category: research/papers
+  visibility: public
+  tags: speech, attention, latency, denoise
+  summary: 把 SOTA separation 模型的 global attention 整個抽換成 Focused Linear Attention，推論複雜度由 O(N²) 降為 O(N)，30 秒音訊加速 1.49–2.29x、GPU 記憶體只用原本的 16–32%，而分離效能大致守得住。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-09-21">2026-09-21</time>
+      <h1 class="article__title">FLASepformer: Efficient Speech Separation with Gated Focused Linear Attention Transformer</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2508.19528">arXiv:2508.19528</a> · Alibaba</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>把 SOTA separation 模型的 global attention 整個抽換成 Focused Linear Attention，推論複雜度由 O(N²) 降為 O(N)，30 秒音訊加速 1.49–2.29x、GPU 記憶體只用原本的 16–32%，而分離效能大致守得住。</p>
+      <h2>重點</h2>
+      <ul>
+      <li><strong>不是新架構</strong>：只換掉 SepReformer 的 GLA 與 TF-Locoformer 的 MHSA，local 模組與其餘元件原封不動。</li>
+      <li><strong>FLA 兩帖藥</strong>：Focused Function（把過度平滑的 attention 權重拉尖）+ DWC1d（補回被壓扁的 rank）；本文再自行加上 Gated MLP。</li>
+      <li><strong>兩個分支結果差很多</strong>：TF-Locoformer 分支幾乎零損失（WHAMR! 上甚至反勝 +0.2~0.3 dB）；SepReformer 分支穩定付出 0.3–0.4 dB。</li>
+      <li>⚠️ <strong>驗算發現的不一致</strong>：Libri2Mix-100 上 FLA-SepReformer-B 比原版掉 <strong>1.4 dB</strong>，論文卻描述為「performance similar」。</li>
+      <li>⚠️ <strong>MACs 反而上升 7.7–8.9%</strong>（只量 1 秒音訊，quadratic 項還沒發威），加速得靠長音訊才顯現。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind the Gap: Impact of Synthetic Conversational Data on Multi-Talker ASR and Speaker Diarization · Personal Archive</title>
+<link rel="stylesheet" href="../../assets/css/main.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗃️</text></svg>">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <p class="masthead__title"><a href="../../index.html">Personal Archive</a></p>
+    <!-- BUILD:nav -->
+    <ul class="nav">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../research/index.html">Research</a></li>
+      <li><a href="../../weekly/tech/index.html">Tech Weekly</a></li>
+      <li><a href="../../weekly/japanese/index.html">Japanese</a></li>
+      <li><a href="../../travel/index.html">Travel</a></li>
+      <li><a href="../../journal/index.html">Journal</a></li>
+      <li><a href="../../writing/index.html">Writing</a></li>
+      <li class="nav__spacer"><button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色 / 淺色模式"><span aria-hidden="true">◐</span></button></li>
+    </ul>
+    <!-- /BUILD -->
+  </div>
+</header>
+
+<main id="main">
+  <!--
+  title: Mind the Gap: Impact of Synthetic Conversational Data on Multi-Talker ASR and Speaker Diarization
+  date: 2026-11-18
+  category: research/papers
+  visibility: public
+  tags: asr, speech, dataset, data-augmentation
+  summary: 合成對話資料的最佳模擬配方是任務相關的（拱高 overlap 幫 MT-ASR、害 diarization），多來源混合勝過精準對準 domain，而「先合成預訓練、再用真實資料 fine-tune」在兩個任務上都最好。
+  -->
+
+  <article class="article">
+    <div class="prose">
+
+      <time class="article__date" datetime="2026-11-18">2026-11-18</time>
+      <h1 class="article__title">Mind the Gap: Impact of Synthetic Conversational Data on Multi-Talker ASR and Speaker Diarization</h1>
+
+      <p>論文：<a href="https://arxiv.org/abs/2605.15442">arXiv:2605.15442</a> · NVIDIA、Carnegie Mellon University</p>
+      <p>由 Claude 協助整理，數字以原論文為準</p>
+      <h2>一句話結論</h2>
+      <p>合成對話資料的最佳模擬配方是<strong>任務相關</strong>的（拱高 overlap 幫 MT-ASR、害 diarization），多來源混合勝過精準對準 domain，而「先合成預訓練、再用真實資料 fine-tune」在兩個任務上都最好。</p>
+      <h2>重點</h2>
+      <ul>
+      <li>釋出 FastMSS 模擬器：HMM 式 turn-taking（TH/TS/IR/BC 四種轉換，可從語料 MLE 擬合），五分鐘內產 1,000 小時標註音訊。</li>
+      <li>Overlap 分歧：OV boost 讓 DiCoW 在 NSF-1 從 24.8 → 22.1，卻讓 Sortformer 的 macro DER 從 26.1 → 27.6。一套配方無法同時服務兩個任務。</li>
+      <li>只用約 7.5 小時的 NSF-1 近講語料攢出 500 小時合成資料，就能在 out-of-domain 的 AMI 上打平用真實資料訓練的模型（25.1 vs 25.2）——但回到 NSF-1 本行，真實資料的 19.8 仍大勝。</li>
+      <li>Diarization 的 augmentation 要混響不能只有噪聲：單加噪聲讓 AliMeeting Far 惡化（36.8 → 38.1），加混響則暴跌到 25.7。</li>
+      <li>最佳策略是兩階段（Synthetic → real）：Sortformer macro DER 15.5，對 joint training 八欄七勝一平；DiCoW 則是 8.7。</li>
+      </ul>
+
+      <nav class="article-nav">
+        <a href="index.html">← 回Paper Notes</a>
+      </nav>
+
+    </div>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Personal Archive &middot; <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
