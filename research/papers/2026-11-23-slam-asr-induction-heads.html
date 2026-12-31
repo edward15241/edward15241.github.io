@@ -59,6 +59,7 @@
       <li><strong>RQ3</strong>：推論時把這些 head 的輸出乘 1.5，在 Llama 與 Ministral 降低 WER 與 insertion rate，Gemma 失效。但我驗算後發現<strong>改善幾乎 100% 集中在 babble 0 dB 這一種條件</strong>，其餘三種噪音條件合計貢獻不到 1 點。</li>
       <li><strong>作者自己的實務建議</strong>：聯合訓練 projector 與 decoder 時，只更新 PM score 最高的那些 head。</li>
       </ul>
+      <p><a href="https://app.notion.com/p/42150195275d81d9bc5edefef4bd70b0">完整讀書報告（Notion）→</a></p>
 
       <nav class="article-nav">
         <a href="index.html">← 回Paper Notes</a>

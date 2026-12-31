@@ -61,6 +61,7 @@
       <li><strong>可直接抄的配方</strong>：LoRA 插 text decoder 全 28 層 q/k/v/o（112 模組，r=64、α=128），<strong>只額外解凍 audio projector proj1/proj2、凍住 audio encoder</strong>；以及三條 hallucination 偵測規則（length ratio &gt; 2.0、unique-token ratio &lt; 0.5、repeated 3-gram）——後者不做 RL 也能當推論時的 output filter。</li>
       <li><strong>⚠️ 全文沒有任何 DER 數值</strong>，但動機建立在「diarization 錯誤會被 recognizer 繼承」上；Introduction 宣稱核心是「耦合的 SD+ASR」，Conclusion 卻把它列為 future work。</li>
       </ul>
+      <p><a href="https://app.notion.com/p/41750195275d8122b176e760eea07f4f">完整讀書報告（Notion）→</a></p>
 
       <nav class="article-nav">
         <a href="index.html">← 回Paper Notes</a>

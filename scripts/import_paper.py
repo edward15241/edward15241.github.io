@@ -14,7 +14,7 @@
     tags: ASR, Streaming, KV Cache（照 Notion 的寫法，會直接顯示）
     date: 2026-11-23
     note: 自己的一兩句心得（可省略）
-    report: 完整讀書報告的公開連結（可省略）
+    report: Notion「讀書報告」子頁的公開連結（不是清單那一列；沒有就省略）
     ---
     <b>一句話結論</b>：……
     <b>重點</b>
