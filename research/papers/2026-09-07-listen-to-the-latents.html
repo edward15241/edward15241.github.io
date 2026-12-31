@@ -35,7 +35,7 @@
   date: 2026-09-07
   category: research/papers
   visibility: public
-  tags: asr, llm, decoding, lm-fusion, error-correction, interpretability
+  tags: ASR, LLM, Decoding, LM Fusion, Error Correction, Interpretability
   summary: LoRA-adapted 的 ASR-LLM 裡，base LLM 還完整存在；比較兩者 hidden state 的 cosine 相似度與 norm 比值，就能找出「語意依賴高」的 token，只對這些 token 做 LLM 修正（Hybrid Search），不加參數、不再訓練。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2609.02940">arXiv:2609.02940</a> · Carnegie Mellon University、NVIDIA、National Taiwan University</p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=asr">ASR</a> <a href="index.html#tag=llm">LLM</a> <a href="index.html#tag=decoding">Decoding</a> <a href="index.html#tag=lm-fusion">LM Fusion</a> <a href="index.html#tag=error-correction">Error Correction</a> <a href="index.html#tag=interpretability">Interpretability</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>LoRA-adapted 的 ASR-LLM 裡，base LLM 還完整存在；比較兩者 hidden state 的 cosine 相似度與 norm 比值，就能找出「語意依賴高」的 token，只對這些 token 做 LLM 修正（Hybrid Search），<strong>不加參數、不再訓練</strong>。</p>
       <h2>重點</h2>

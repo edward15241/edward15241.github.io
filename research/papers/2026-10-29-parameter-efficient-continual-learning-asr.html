@@ -35,7 +35,7 @@
   date: 2026-10-29
   category: research/papers
   visibility: public
-  tags: asr, speech, continual-learning, model-merging, peft, lora
+  tags: ASR, Speech, Continual Learning, Model Merging, PEFT, LoRA
   summary: 把每層權重做 SVD 切成 head／tail，只在低能量的 tail 裡學一個近似旋轉，head 完全凍結；新任務來時新舊旋轉再做 weight averaging——用 8.9M 可訓練參數在 OWSM 上做 PECL，兩個 benchmark 的 Average WER 都最低。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2606.09342">arXiv:2606.09342</a> · KU Leuven</p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=asr">ASR</a> <a href="index.html#tag=speech">Speech</a> <a href="index.html#tag=continual-learning">Continual Learning</a> <a href="index.html#tag=model-merging">Model Merging</a> <a href="index.html#tag=peft">PEFT</a> <a href="index.html#tag=lora">LoRA</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>把每層權重做 SVD 切成 head／tail，<strong>只在低能量的 tail 裡學一個近似旋轉</strong>，head 完全凍結；新任務來時新舊旋轉再做 weight averaging——用 8.9M 可訓練參數在 OWSM 上做 PECL，兩個 benchmark 的 Average WER 都最低。</p>
       <h2>重點</h2>

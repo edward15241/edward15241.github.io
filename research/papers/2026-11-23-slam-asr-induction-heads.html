@@ -35,7 +35,7 @@
   date: 2026-11-23
   category: research/papers
   visibility: public
-  tags: asr, llm, speech, attention, interpretability, hallucination, librispeech
+  tags: ASR, LLM, Speech, Attention, Interpretability, Hallucination, Librispeech
   summary: SLAM-ASR（只訓 projector、encoder 與 LLM 全凍結）之所以有效，是因為它借用了 frozen LLM 在文字預訓練時就長好的 induction heads——把 speech embeddings 當成「第一次出現」，靠 prefix matching 在聲學序列裡找出下一個該說的詞。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2611.24721">arXiv:2611.24721</a></p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=asr">ASR</a> <a href="index.html#tag=llm">LLM</a> <a href="index.html#tag=speech">Speech</a> <a href="index.html#tag=attention">Attention</a> <a href="index.html#tag=interpretability">Interpretability</a> <a href="index.html#tag=hallucination">Hallucination</a> <a href="index.html#tag=librispeech">Librispeech</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>SLAM-ASR（只訓 projector、encoder 與 LLM 全凍結）之所以有效，是因為它<strong>借用了 frozen LLM 在文字預訓練時就長好的 induction heads</strong>——把 speech embeddings 當成「第一次出現」，靠 prefix matching 在聲學序列裡找出下一個該說的詞。</p>
       <h2>重點</h2>

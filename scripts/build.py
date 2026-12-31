@@ -20,6 +20,8 @@
      latest=weekly    每個週報分類各取最新一篇（首頁 This Week 用）
      entries=archive-all   全站，依年份分組
      updated=all      最新一篇文章的日期（首頁頁首用）
+     tags=self        這篇自己的 tag（論文心得文章頁用）
+   TAG_PAGES 列出的分類，entries 列表會多顯示 tag 和 tag 篩選列。
 
 3. 檢查站內連結
    回報指向不存在檔案的 href。
@@ -60,6 +62,9 @@ CAT_LABEL = {
     'journal':          'Journal',
     'writing':          'Writing',
 }
+
+# 列表要顯示 tag 並提供篩選的分類
+TAG_PAGES = {'research/papers'}
 
 BLOCK = re.compile(r'(<!-- BUILD:(\S+?)=(\S+?) -->)(.*?)(<!-- /BUILD -->)', re.S)
 NAVBLOCK = re.compile(r'(<!-- BUILD:nav -->)(.*?)(<!-- /BUILD -->)', re.S)
@@ -127,7 +132,34 @@ def render_nav(page_rel):
     return '\n'.join(out)
 
 
-def render_entries(items, page_rel, indent='      ', show_cat=False):
+def tag_id(tag):
+    return re.sub(r'[^a-z0-9]+', '-', tag.lower()).strip('-')
+
+
+def render_tags(tags, base=''):
+    """一排 tag，連到列表頁篩選後的結果。base 留空代表就在列表頁上。"""
+    links = ' '.join(f'<a href="{base}#tag={tag_id(t)}">{html.escape(t)}</a>' for t in tags)
+    return f'<p class="tags">{links}</p>'
+
+
+def render_tag_filter(items, indent='      '):
+    """tag 篩選列，數量多的在前，只有一篇的不放。沒有 JavaScript 時維持隱藏。"""
+    count = collections.Counter(t for a in items for t in a.tags)
+    tags = sorted((t for t in count if count[t] > 1), key=lambda t: (-count[t], t.lower()))
+    rows = [f'{indent}<div class="tag-filter" id="tagFilter" hidden>',
+            f'{indent}  <div class="tag-filter__list" role="group" aria-label="用 tag 篩選">']
+    rows += [f'{indent}    <button type="button" data-tag="{tag_id(t)}" aria-pressed="false">'
+             f'{html.escape(t)} <span>{count[t]}</span></button>' for t in tags]
+    rows += [f'{indent}  </div>',
+             f'{indent}  <p class="tag-filter__status">'
+             '<span id="tagStatus" role="status"></span> '
+             '<button type="button" id="tagClear" hidden>清除篩選</button> '
+             '<button type="button" id="tagMore" aria-expanded="false">更多 tag</button></p>',
+             f'{indent}</div>']
+    return '\n'.join(rows)
+
+
+def render_entries(items, page_rel, indent='      ', show_cat=False, show_tags=False):
     if not items:
         return f'{indent}<p class="empty">暫無內容。</p>'
     up = prefix_for(page_rel)
@@ -135,11 +167,14 @@ def render_entries(items, page_rel, indent='      ', show_cat=False):
     for a in items:
         cat = (f'<span class="entry__cat">{html.escape(CAT_LABEL.get(a.category, a.category))}</span>'
                if show_cat else '')
+        ids = f' data-tags="{" ".join(map(tag_id, a.tags))}"' if show_tags else ''
+        tags = render_tags(a.tags) if show_tags and a.tags else ''
         rows.append(
-            f'{indent}  <li class="entry">\n'
+            f'{indent}  <li class="entry"{ids}>\n'
             f'{indent}    <time class="entry__date" datetime="{a.date}">{a.date}</time>\n'
             f'{indent}    <span><a class="entry__title" href="{up}{a.rel}">'
             f'{html.escape(a.title)}</a>{cat}</span>\n'
+            + (f'{indent}    {tags}\n' if tags else '') +
             f'{indent}  </li>')
     return f'{indent}<ul class="entries">\n' + '\n'.join(rows) + f'\n{indent}</ul>'
 
@@ -218,8 +253,17 @@ def main():
                 date = arts[0].date.replace('-', '.') if arts else ''
                 return (f'{m.group(1)}\n      <p class="now__date">{date}</p>\n      '
                         f'{m.group(5)}')
+            if m.group(2) == 'tags':
+                tags = next((a.tags for a in arts if a.rel == page_rel), [])
+                return (f'{m.group(1)}\n      '
+                        + (f'{render_tags(tags, "index.html")}\n      ' if tags else '')
+                        + m.group(5))
             mode, items = select(m.group(2), m.group(3), arts)
-            body = (render_archive if mode == 'archive' else render_entries)(items, page_rel)
+            if m.group(2) == 'entries' and m.group(3) in TAG_PAGES and items:
+                body = (render_tag_filter(items) + '\n'
+                        + render_entries(items, page_rel, show_tags=True))
+            else:
+                body = (render_archive if mode == 'archive' else render_entries)(items, page_rel)
             return m.group(1) + '\n' + body + '\n      ' + m.group(5)
 
         new = BLOCK.sub(fill, new)

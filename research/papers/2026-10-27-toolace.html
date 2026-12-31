@@ -35,7 +35,7 @@
   date: 2026-10-27
   category: research/papers
   visibility: public
-  tags: llm, tool-use, dataset
+  tags: LLM, Tool Use, Dataset
   summary: 一條全自動的 function calling 資料合成 pipeline——先從 pretraining data 長出 26,507 個合成 API（TSS），再用 user/assistant/tool 三個 agent 角色扮演出對話、並以「待訓模型自己的 loss」控制難度（SDG），最後用 rule + model 兩層檢查過濾（DLV）。LLaMA-3.1-8B 用 LoRA 微調後在 BFCL-v3 排第 3（59.22），與 GPT-4-turbo（59.49）/GPT-4o（59.29）同級。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2409.00920">arXiv:2409.00920</a> · University of Science and Technology of China、The Chinese University of Hong Kong</p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=llm">LLM</a> <a href="index.html#tag=tool-use">Tool Use</a> <a href="index.html#tag=dataset">Dataset</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>一條全自動的 function calling 資料合成 pipeline——先從 pretraining data 長出 26,507 個合成 API（TSS），再用 user/assistant/tool 三個 agent 角色扮演出對話、並以「待訓模型自己的 loss」控制難度（SDG），最後用 rule + model 兩層檢查過濾（DLV）。LLaMA-3.1-8B 用 LoRA 微調後在 BFCL-v3 排第 3（59.22），與 GPT-4-turbo（59.49）/GPT-4o（59.29）同級。</p>
       <h2>重點</h2>

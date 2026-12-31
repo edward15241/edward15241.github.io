@@ -35,7 +35,7 @@
   date: 2026-11-13
   category: research/papers
   visibility: public
-  tags: asr, llm, speech, lora, decoding
+  tags: ASR, LLM, Speech, LoRA, Decoding
   summary: 既有 LLM-based 多人 ASR 要嘛不給 prompt、要嘛只給一句任務說明；本文用 Separator + 每位說話人一條 serialized CTC 產生「隨輸入而變的草稿 prompt」(SOP) 餵給 LLM，兩人、三人情境都勝過自家 SOT baseline，三人進步特別大。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2509.04488">arXiv:2509.04488</a></p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=asr">ASR</a> <a href="index.html#tag=llm">LLM</a> <a href="index.html#tag=speech">Speech</a> <a href="index.html#tag=lora">LoRA</a> <a href="index.html#tag=decoding">Decoding</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>既有 LLM-based 多人 ASR 要嘛不給 prompt、要嘛只給一句任務說明；本文用 Separator + 每位說話人一條 serialized CTC 產生「隨輸入而變的草稿 prompt」(SOP) 餵給 LLM，兩人、三人情境都勝過自家 SOT baseline，三人進步特別大。</p>
       <h2>重點</h2>

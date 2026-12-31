@@ -26,3 +26,75 @@
   var y = document.getElementById('year');
   if (y) { y.textContent = new Date().getFullYear(); }
 })();
+
+/* tag 篩選（論文心得列表）。選了哪個 tag 記在網址的 #tag=，可以分享，也能按上一頁。 */
+(function () {
+  var box = document.getElementById('tagFilter');
+  if (!box) { return; }
+  var SHORT = 12;               /* 收合時顯示幾個 */
+  var each = Array.prototype.forEach;
+  var buttons = box.querySelectorAll('[data-tag]');
+  var entries = document.querySelectorAll('.entry[data-tags]');
+  var status = document.getElementById('tagStatus');
+  var clear = document.getElementById('tagClear');
+  var more = document.getElementById('tagMore');
+  var open = false;
+
+  function current() {
+    var m = /^#tag=([a-z0-9-]+)$/.exec(location.hash);
+    return m ? m[1] : '';
+  }
+
+  function has(entry, tag) {
+    return (' ' + entry.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') !== -1;
+  }
+
+  function update() {
+    var tag = current();
+    var shown = 0;
+    var name = '';
+    each.call(entries, function (e) {
+      e.hidden = !!tag && !has(e, tag);
+      if (!e.hidden) { shown += 1; }
+    });
+    if (tag && !shown) {        /* 網址裡的 tag 不存在，當作沒有篩選 */
+      tag = '';
+      each.call(entries, function (e) { e.hidden = false; });
+    }
+    each.call(buttons, function (b, i) {
+      var on = b.getAttribute('data-tag') === tag;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.hidden = !open && !on && i >= SHORT;
+    });
+    if (tag) {
+      name = document.querySelector('.tags a[href$="#tag=' + tag + '"]').textContent;
+    }
+    status.textContent = tag ? name + '：' + shown + ' 篇' : '';
+    clear.hidden = !tag;
+    more.hidden = buttons.length <= SHORT;
+    more.textContent = open ? '收合' : '更多 tag';
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function go(tag) {
+    history.pushState(null, '', tag ? '#tag=' + tag : location.pathname + location.search);
+    update();
+  }
+
+  each.call(buttons, function (b) {
+    b.addEventListener('click', function () {
+      var tag = b.getAttribute('data-tag');
+      go(tag === current() ? '' : tag);
+    });
+  });
+  clear.addEventListener('click', function () { go(''); });
+  more.addEventListener('click', function () { open = !open; update(); });
+  window.addEventListener('hashchange', function () {
+    update();
+    if (current()) { box.scrollIntoView(); }    /* 從列表裡的 tag 點過來，回到最上面看結果 */
+  });
+  window.addEventListener('popstate', update);
+
+  box.hidden = false;
+  update();
+})();

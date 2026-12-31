@@ -35,7 +35,7 @@
   date: 2026-09-21
   category: research/papers
   visibility: public
-  tags: tts, speech, llm, audio-pretraining, rl, multi-modal
+  tags: TTS, Speech, LLM, Audio Multi Task, Audio Pretraining, RL, Multi-modal
   summary: 把音訊做成 12.5 Hz、16×2048 的 RVQ token，LLM 只吐第一層 codebook，一個四層小模型沿深度軸補完其餘 15 層，全程在離散碼空間生成、不用 diffusion；再用零初始化 RVQ Adaptor 與分階段 detach，在接上音訊的同時保住文字能力。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2609.12945">arXiv:2609.12945</a> · StepFun</p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=tts">TTS</a> <a href="index.html#tag=speech">Speech</a> <a href="index.html#tag=llm">LLM</a> <a href="index.html#tag=audio-multi-task">Audio Multi Task</a> <a href="index.html#tag=audio-pretraining">Audio Pretraining</a> <a href="index.html#tag=rl">RL</a> <a href="index.html#tag=multi-modal">Multi-modal</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>把音訊做成 12.5 Hz、16×2048 的 RVQ token，LLM 只吐第一層 codebook，一個四層小模型沿深度軸補完其餘 15 層，全程在離散碼空間生成、不用 diffusion；再用零初始化 RVQ Adaptor 與分階段 detach，在接上音訊的同時保住文字能力。</p>
       <h2>重點</h2>

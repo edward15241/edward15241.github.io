@@ -244,6 +244,57 @@ a { color: var(--accent); }
   .entry__date { font-size: .72rem; }
 }
 
+.entry[hidden] { display: none; }
+
+/* --------------------------------------------------- tag 與 tag 篩選列 */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .85rem;
+  margin: 0;
+  font-size: .78rem;
+}
+.tags a { color: var(--text-3); text-decoration: none; }
+.tags a:hover { color: var(--accent); text-decoration: underline; }
+.entry .tags { grid-column: -2 / -1; }
+.article .tags { font-size: .85rem; }
+
+.tag-filter { margin-bottom: 1.5rem; }
+.tag-filter[hidden], .tag-filter [hidden] { display: none; }
+.tag-filter__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.tag-filter__list button {
+  padding: .2rem .7rem;
+  border: 1px solid var(--border-firm);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+}
+.tag-filter__list button span { color: var(--text-3); margin-left: .15rem; }
+.tag-filter__list button:hover { border-color: var(--accent); color: var(--accent); }
+.tag-filter__list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tag-filter__status { margin: .7rem 0 0; font-size: .82rem; color: var(--text-3); }
+.tag-filter__status button {
+  padding: 0;
+  margin-right: .8rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+.tag-filter__status button:hover { text-decoration: underline; }
+#tagStatus:not(:empty) { margin-right: .8rem; }
+
 /* -------------------------------------------------------- 分類磚塊列 */
 
 .tiles {

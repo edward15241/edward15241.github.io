@@ -11,7 +11,7 @@
     title: 論文全名
     link: https://arxiv.org/abs/2611.19136
     org: Meta
-    tags: asr, streaming
+    tags: ASR, Streaming, KV Cache（照 Notion 的寫法，會直接顯示）
     date: 2026-11-23
     note: 自己的一兩句心得（可省略）
     report: 完整讀書報告的公開連結（可省略）
@@ -138,6 +138,7 @@ def convert(path):
     if f.get('org'):
         info += ' · ' + html.escape(f['org'])
     body = [f'<p>{info}</p>', f'<p>{CREDIT}</p>',
+            '<!-- BUILD:tags=self -->', '<!-- /BUILD -->',
             '<h2>一句話結論</h2>', f'<p>{inline(summary)}</p>',
             '<h2>重點</h2>', '<ul>', *(f'<li>{inline(p)}</li>' for p in points), '</ul>']
     if note:
@@ -156,8 +157,8 @@ def convert(path):
     for p in OUT.glob(f'*-{slug}.html'):
         if p.name[11:-5] == slug and p != out:
             raise Problem(f'已經有 {p.name}，日期不同，請確認')
-    # 導覽列由 build.py 填，比對前先拿掉
-    strip = lambda t: re.sub(r'(<!-- BUILD:nav -->).*?(<!-- /BUILD -->)', r'\1\2', t, flags=re.S)
+    # 導覽列和 tag 由 build.py 填，比對前先拿掉
+    strip = lambda t: re.sub(r'(<!-- BUILD:\S+ -->).*?(<!-- /BUILD -->)', r'\1\2', t, flags=re.S)
     if out.exists() and strip(out.read_text(encoding='utf-8')) == strip(page):
         return out, False
     OUT.mkdir(parents=True, exist_ok=True)

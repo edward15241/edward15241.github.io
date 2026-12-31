@@ -40,158 +40,233 @@
 
     <section class="section">
       <!-- BUILD:entries=research/papers -->
+      <div class="tag-filter" id="tagFilter" hidden>
+        <div class="tag-filter__list" role="group" aria-label="用 tag 篩選">
+          <button type="button" data-tag="asr" aria-pressed="false">ASR <span>28</span></button>
+          <button type="button" data-tag="speech" aria-pressed="false">Speech <span>28</span></button>
+          <button type="button" data-tag="llm" aria-pressed="false">LLM <span>25</span></button>
+          <button type="button" data-tag="latency" aria-pressed="false">Latency <span>13</span></button>
+          <button type="button" data-tag="decoding" aria-pressed="false">Decoding <span>12</span></button>
+          <button type="button" data-tag="streaming" aria-pressed="false">Streaming <span>12</span></button>
+          <button type="button" data-tag="rl" aria-pressed="false">RL <span>11</span></button>
+          <button type="button" data-tag="multi-modal" aria-pressed="false">Multi-modal <span>10</span></button>
+          <button type="button" data-tag="dataset" aria-pressed="false">Dataset <span>9</span></button>
+          <button type="button" data-tag="audio-multi-task" aria-pressed="false">Audio Multi Task <span>7</span></button>
+          <button type="button" data-tag="attention" aria-pressed="false">Attention <span>6</span></button>
+          <button type="button" data-tag="lora" aria-pressed="false">LoRA <span>6</span></button>
+          <button type="button" data-tag="alignment" aria-pressed="false">Alignment <span>5</span></button>
+          <button type="button" data-tag="audio-pretraining" aria-pressed="false">Audio Pretraining <span>5</span></button>
+          <button type="button" data-tag="hallucination" aria-pressed="false">Hallucination <span>5</span></button>
+          <button type="button" data-tag="interpretability" aria-pressed="false">Interpretability <span>5</span></button>
+          <button type="button" data-tag="reward-design" aria-pressed="false">Reward Design <span>5</span></button>
+          <button type="button" data-tag="tts" aria-pressed="false">TTS <span>5</span></button>
+          <button type="button" data-tag="data-augmentation" aria-pressed="false">Data augmentation <span>4</span></button>
+          <button type="button" data-tag="full-duplex" aria-pressed="false">Full-duplex <span>4</span></button>
+          <button type="button" data-tag="librispeech" aria-pressed="false">Librispeech <span>4</span></button>
+          <button type="button" data-tag="agent" aria-pressed="false">Agent <span>3</span></button>
+          <button type="button" data-tag="context-biasing" aria-pressed="false">Context Biasing <span>3</span></button>
+          <button type="button" data-tag="continual-learning" aria-pressed="false">Continual Learning <span>3</span></button>
+          <button type="button" data-tag="knowledge-distillation" aria-pressed="false">Knowledge Distillation <span>3</span></button>
+          <button type="button" data-tag="model-merging" aria-pressed="false">Model Merging <span>3</span></button>
+          <button type="button" data-tag="peft" aria-pressed="false">PEFT <span>3</span></button>
+          <button type="button" data-tag="tool-use" aria-pressed="false">Tool Use <span>3</span></button>
+          <button type="button" data-tag="code-switching" aria-pressed="false">Code-Switching <span>2</span></button>
+          <button type="button" data-tag="denoise" aria-pressed="false">Denoise <span>2</span></button>
+          <button type="button" data-tag="error-correction" aria-pressed="false">Error Correction <span>2</span></button>
+          <button type="button" data-tag="ssl" aria-pressed="false">SSL <span>2</span></button>
+        </div>
+        <p class="tag-filter__status"><span id="tagStatus" role="status"></span> <button type="button" id="tagClear" hidden>清除篩選</button> <button type="button" id="tagMore" aria-expanded="false">更多 tag</button></p>
+      </div>
       <ul class="entries">
-        <li class="entry">
+        <li class="entry" data-tags="full-duplex agent tool-use tts latency lora rl model-compression multi-modal asr">
           <time class="entry__date" datetime="2026-12-23">2026-12-23</time>
           <span><a class="entry__title" href="../../research/papers/2026-12-23-project-alicization-alice.html">Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech</a></span>
+          <p class="tags"><a href="#tag=full-duplex">Full-duplex</a> <a href="#tag=agent">Agent</a> <a href="#tag=tool-use">Tool Use</a> <a href="#tag=tts">TTS</a> <a href="#tag=latency">Latency</a> <a href="#tag=lora">LoRA</a> <a href="#tag=rl">RL</a> <a href="#tag=model-compression">Model Compression</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=asr">ASR</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr streaming latency speech">
           <time class="entry__date" datetime="2026-12-14">2026-12-14</time>
           <span><a class="entry__title" href="../../research/papers/2026-12-14-practical-end-to-end-multi-talker-asr.html">Improving Practical Aspects of End-to-End Multi-Talker Speech Recognition for Online and Offline Scenarios</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=latency">Latency</a> <a href="#tag=speech">Speech</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech llm rl lora peft">
           <time class="entry__date" datetime="2026-12-07">2026-12-07</time>
           <span><a class="entry__title" href="../../research/papers/2026-12-07-structured-speaker-conditioning.html">Structured Speaker Conditioning for Diarization-Guided Target-Speaker ASR</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=rl">RL</a> <a href="#tag=lora">LoRA</a> <a href="#tag=peft">PEFT</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech llm hallucination audio-multi-task">
           <time class="entry__date" datetime="2026-12-04">2026-12-04</time>
           <span><a class="entry__title" href="../../research/papers/2026-12-04-balancing-asr-and-diarization.html">Balancing ASR and diarization in end-to-end LLMs for multi-talker speech recognition</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=hallucination">Hallucination</a> <a href="#tag=audio-multi-task">Audio Multi Task</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech streaming latency rl reward-design decoding">
           <time class="entry__date" datetime="2026-11-23">2026-11-23</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-23-low-latency-multi-talker-asr.html">Low-Latency LLM-Based Streaming Multi-Talker ASR with Verifiable Rewards</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=latency">Latency</a> <a href="#tag=rl">RL</a> <a href="#tag=reward-design">Reward Design</a> <a href="#tag=decoding">Decoding</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech attention interpretability hallucination librispeech">
           <time class="entry__date" datetime="2026-11-23">2026-11-23</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-23-slam-asr-induction-heads.html">Induction Head Origins of SLAM-ASR Speech Recognition Models</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=attention">Attention</a> <a href="#tag=interpretability">Interpretability</a> <a href="#tag=hallucination">Hallucination</a> <a href="#tag=librispeech">Librispeech</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech context-biasing audio-pretraining ssl rl reward-design knowledge-distillation code-switching">
           <time class="entry__date" datetime="2026-11-19">2026-11-19</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-19-hy-asr-3-0.html">Hy ASR 3.0 Technical Report</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=context-biasing">Context Biasing</a> <a href="#tag=audio-pretraining">Audio Pretraining</a> <a href="#tag=ssl">SSL</a> <a href="#tag=rl">RL</a> <a href="#tag=reward-design">Reward Design</a> <a href="#tag=knowledge-distillation">Knowledge Distillation</a> <a href="#tag=code-switching">Code-Switching</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech dataset data-augmentation">
           <time class="entry__date" datetime="2026-11-18">2026-11-18</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-18-mind-the-gap-fastmss.html">Mind the Gap: Impact of Synthetic Conversational Data on Multi-Talker ASR and Speaker Diarization</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=data-augmentation">Data augmentation</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech dataset streaming">
           <time class="entry__date" datetime="2026-11-18">2026-11-18</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-18-repurpose-asr-corpus-for-diarization.html">Can We Really Repurpose Multi-Speaker ASR Corpus for Speaker Diarization?</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=streaming">Streaming</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech llm attention decoding latency multi-modal audio-multi-task librispeech kv-cache">
           <time class="entry__date" datetime="2026-11-16">2026-11-16</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-16-c3-speech-guided-kv-retrieval.html">C3: Speech-Guided KV Retrieval for Efficient Long-Context SpeechLLM Inference</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=attention">Attention</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=latency">Latency</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=librispeech">Librispeech</a> <a href="#tag=kv-cache">KV Cache</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech lora decoding">
           <time class="entry__date" datetime="2026-11-13">2026-11-13</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-13-serialized-output-prompting.html">Serialized Output Prompting for Large Language Model-based Multi-Talker Speech Recognition</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=lora">LoRA</a> <a href="#tag=decoding">Decoding</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm rl reward-design data-augmentation lora tts hallucination">
           <time class="entry__date" datetime="2026-11-13">2026-11-13</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-13-diarization-guided-qwen-asr.html">Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=rl">RL</a> <a href="#tag=reward-design">Reward Design</a> <a href="#tag=data-augmentation">Data augmentation</a> <a href="#tag=lora">LoRA</a> <a href="#tag=tts">TTS</a> <a href="#tag=hallucination">Hallucination</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr decoding latency attention speech interpretability">
           <time class="entry__date" datetime="2026-11-13">2026-11-13</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-13-alignment-drift-speculative-asr.html">Alignment Drift in Single-Model Speculative Decoding for ASR: Mechanism, Correction, and Cost</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=latency">Latency</a> <a href="#tag=attention">Attention</a> <a href="#tag=speech">Speech</a> <a href="#tag=interpretability">Interpretability</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech attention decoding librispeech">
           <time class="entry__date" datetime="2026-11-12">2026-11-12</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-12-sa-sot.html">SA-SOT: Speaker-Aware Serialized Output Training for Multi-Talker ASR</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=attention">Attention</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=librispeech">Librispeech</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech denoise dataset ssl librispeech">
           <time class="entry__date" datetime="2026-11-12">2026-11-12</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-12-decoupled-multi-talker-asr.html">Elevating Robust Multi-Talker ASR by Decoupling Speaker Separation and Speech Recognition</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=denoise">Denoise</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=ssl">SSL</a> <a href="#tag=librispeech">Librispeech</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="llm dataset data-augmentation error-correction lora peft">
           <time class="entry__date" datetime="2026-11-05">2026-11-05</time>
           <span><a class="entry__title" href="../../research/papers/2026-11-05-self-error-instruct.html">Self-Error-Instruct: Generalizing from Errors for LLMs Mathematical Reasoning</a></span>
+          <p class="tags"><a href="#tag=llm">LLM</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=data-augmentation">Data augmentation</a> <a href="#tag=error-correction">Error Correction</a> <a href="#tag=lora">LoRA</a> <a href="#tag=peft">PEFT</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech continual-learning model-merging peft lora">
           <time class="entry__date" datetime="2026-10-29">2026-10-29</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-29-parameter-efficient-continual-learning-asr.html">Parameter-Efficient Continual Learning for Automatic Speech Recognition</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=continual-learning">Continual Learning</a> <a href="#tag=model-merging">Model Merging</a> <a href="#tag=peft">PEFT</a> <a href="#tag=lora">LoRA</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech continual-learning model-merging">
           <time class="entry__date" datetime="2026-10-29">2026-10-29</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-29-inverse-hessian-regularization-asr.html">Inverse-Hessian Regularization for Continual Learning in ASR</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=continual-learning">Continual Learning</a> <a href="#tag=model-merging">Model Merging</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr dataset speech">
           <time class="entry__date" datetime="2026-10-28">2026-10-28</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-28-whispering-wisely.html">Whispering Wisely: Smart Subset Selection for ASR Fine-Tuning</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=speech">Speech</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech streaming context-biasing rl reward-design knowledge-distillation audio-pretraining audio-multi-task multi-modal latency">
           <time class="entry__date" datetime="2026-10-28">2026-10-28</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-28-qwen-audio-3-1-asr.html">Qwen-Audio-3.1-ASR Technical Report</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=context-biasing">Context Biasing</a> <a href="#tag=rl">RL</a> <a href="#tag=reward-design">Reward Design</a> <a href="#tag=knowledge-distillation">Knowledge Distillation</a> <a href="#tag=audio-pretraining">Audio Pretraining</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=latency">Latency</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech alignment code-switching hallucination multi-modal data-augmentation">
           <time class="entry__date" datetime="2026-10-28">2026-10-28</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-28-code-switching-dpo.html">Direct Preference Optimization for English-Mandarin Code-Switching Speech Recognition in Audio LLMs</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=alignment">Alignment</a> <a href="#tag=code-switching">Code-Switching</a> <a href="#tag=hallucination">Hallucination</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=data-augmentation">Data augmentation</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr tts llm speech multi-modal audio-multi-task continual-learning model-merging">
           <time class="entry__date" datetime="2026-10-28">2026-10-28</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-28-slm-catastrophic-forgetting.html">Analyzing Mitigation Strategies for Catastrophic Forgetting in End-to-End Training of Spoken Language Models</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=tts">TTS</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=continual-learning">Continual Learning</a> <a href="#tag=model-merging">Model Merging</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="llm tool-use dataset">
           <time class="entry__date" datetime="2026-10-27">2026-10-27</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-27-toolace.html">ToolACE: Winning the Points of LLM Function Calling</a></span>
+          <p class="tags"><a href="#tag=llm">LLM</a> <a href="#tag=tool-use">Tool Use</a> <a href="#tag=dataset">Dataset</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr streaming latency rl reward-design llm decoding alignment">
           <time class="entry__date" datetime="2026-10-15">2026-10-15</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-15-x2streaming-asr.html">X2Streaming-ASR: Wait When Uncertain, Emit When Ready for Streaming ASR</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=latency">Latency</a> <a href="#tag=rl">RL</a> <a href="#tag=reward-design">Reward Design</a> <a href="#tag=llm">LLM</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=alignment">Alignment</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="full-duplex speech llm streaming latency multi-modal tts alignment audio-pretraining dataset">
           <time class="entry__date" datetime="2026-10-05">2026-10-05</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-05-taste2.html">TASTE2: Text-Aligned Speech Modeling and Deployment toward Full-Duplex Voice Interaction</a></span>
+          <p class="tags"><a href="#tag=full-duplex">Full-duplex</a> <a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=latency">Latency</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=tts">TTS</a> <a href="#tag=alignment">Alignment</a> <a href="#tag=audio-pretraining">Audio Pretraining</a> <a href="#tag=dataset">Dataset</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr decoding speech latency hallucination">
           <time class="entry__date" datetime="2026-10-01">2026-10-01</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-01-whisper-cd.html">Whisper-CD: Accurate Long-Form Speech Recognition using Multi-Negative Contrastive Decoding</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=speech">Speech</a> <a href="#tag=latency">Latency</a> <a href="#tag=hallucination">Hallucination</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="agent full-duplex llm speech rl knowledge-distillation multi-modal audio-multi-task latency alignment safety tool-use">
           <time class="entry__date" datetime="2026-10-01">2026-10-01</time>
           <span><a class="entry__title" href="../../research/papers/2026-10-01-qwen-audio-3-1-realtime.html">Qwen-Audio-3.1-Realtime: Towards Reliable Agentic Voice Interaction</a></span>
+          <p class="tags"><a href="#tag=agent">Agent</a> <a href="#tag=full-duplex">Full-duplex</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=rl">RL</a> <a href="#tag=knowledge-distillation">Knowledge Distillation</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=latency">Latency</a> <a href="#tag=alignment">Alignment</a> <a href="#tag=safety">Safety</a> <a href="#tag=tool-use">Tool Use</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="tts speech llm audio-multi-task audio-pretraining rl multi-modal">
           <time class="entry__date" datetime="2026-09-21">2026-09-21</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-21-stepaudio-3-gen.html">StepAudio 3 Gen Technical Report</a></span>
+          <p class="tags"><a href="#tag=tts">TTS</a> <a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=audio-pretraining">Audio Pretraining</a> <a href="#tag=rl">RL</a> <a href="#tag=multi-modal">Multi-modal</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="llm speech latency streaming multi-modal decoding">
           <time class="entry__date" datetime="2026-09-21">2026-09-21</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-21-mind-paced-speaking.html">Mind-Paced Speaking: A Dual-Brain Approach to Real-Time Reasoning in Spoken Language Models</a></span>
+          <p class="tags"><a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=latency">Latency</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=decoding">Decoding</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="speech attention latency denoise">
           <time class="entry__date" datetime="2026-09-21">2026-09-21</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-21-flasepformer.html">FLASepformer: Efficient Speech Separation with Gated Focused Linear Attention Transformer</a></span>
+          <p class="tags"><a href="#tag=speech">Speech</a> <a href="#tag=attention">Attention</a> <a href="#tag=latency">Latency</a> <a href="#tag=denoise">Denoise</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr streaming llm attention decoding latency alignment">
           <time class="entry__date" datetime="2026-09-17">2026-09-17</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-17-streaming-asr-decoder-only-llm.html">Streaming Speech Recognition with Decoder-Only Large Language Models and Latency Optimization</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=llm">LLM</a> <a href="#tag=attention">Attention</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=latency">Latency</a> <a href="#tag=alignment">Alignment</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm speech streaming multi-modal audio-multi-task dataset decoding agent full-duplex">
           <time class="entry__date" datetime="2026-09-17">2026-09-17</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-17-stepaudio-3-realtime.html">StepAudio 3 Realtime Technical Report</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=speech">Speech</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=multi-modal">Multi-modal</a> <a href="#tag=audio-multi-task">Audio Multi Task</a> <a href="#tag=dataset">Dataset</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=agent">Agent</a> <a href="#tag=full-duplex">Full-duplex</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm context-biasing streaming rl audio-pretraining">
           <time class="entry__date" datetime="2026-09-15">2026-09-15</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-15-qwen-audio-3-0-asr.html">Qwen-Audio-3.0-ASR Technical Report</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=context-biasing">Context Biasing</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=rl">RL</a> <a href="#tag=audio-pretraining">Audio Pretraining</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr speech streaming decoding">
           <time class="entry__date" datetime="2026-09-15">2026-09-15</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-15-streaming-multi-speaker-asr-trade-offs.html">Pushing the Boundaries of Streaming Multi-Speaker ASR: A Systematic Study of Architectural Trade-offs</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=speech">Speech</a> <a href="#tag=streaming">Streaming</a> <a href="#tag=decoding">Decoding</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="llm interpretability dataset">
           <time class="entry__date" datetime="2026-09-14">2026-09-14</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-14-when2tool.html">LLM Agents Already Know When to Call Tools – Even Without Reasoning</a></span>
+          <p class="tags"><a href="#tag=llm">LLM</a> <a href="#tag=interpretability">Interpretability</a> <a href="#tag=dataset">Dataset</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="llm interpretability rl">
           <time class="entry__date" datetime="2026-09-10">2026-09-10</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-10-trinity-llm-coordinator.html">TRINITY: An Evolved LLM Coordinator</a></span>
+          <p class="tags"><a href="#tag=llm">LLM</a> <a href="#tag=interpretability">Interpretability</a> <a href="#tag=rl">RL</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="speech llm streaming">
           <time class="entry__date" datetime="2026-09-10">2026-09-10</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-10-context-aware-preface-generation.html">Low-Latency Turn-Taking via Context-Aware Preface Generation in a Real-World Dialogue Robot</a></span>
+          <p class="tags"><a href="#tag=speech">Speech</a> <a href="#tag=llm">LLM</a> <a href="#tag=streaming">Streaming</a></p>
         </li>
-        <li class="entry">
+        <li class="entry" data-tags="asr llm decoding lm-fusion error-correction interpretability">
           <time class="entry__date" datetime="2026-09-07">2026-09-07</time>
           <span><a class="entry__title" href="../../research/papers/2026-09-07-listen-to-the-latents.html">Listen to the Latents: Self-Correcting Speech Recognition in Large Audio Language Models Through Hidden-State Interactions</a></span>
+          <p class="tags"><a href="#tag=asr">ASR</a> <a href="#tag=llm">LLM</a> <a href="#tag=decoding">Decoding</a> <a href="#tag=lm-fusion">LM Fusion</a> <a href="#tag=error-correction">Error Correction</a> <a href="#tag=interpretability">Interpretability</a></p>
         </li>
       </ul>
       <!-- /BUILD -->

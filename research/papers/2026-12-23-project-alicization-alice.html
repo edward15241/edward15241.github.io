@@ -35,7 +35,7 @@
   date: 2026-12-23
   category: research/papers
   visibility: public
-  tags: full-duplex, agent, tool-use, tts, latency, lora, rl, model-compression, multi-modal, asr
+  tags: Full-duplex, Agent, Tool Use, TTS, Latency, LoRA, RL, Model Compression, Multi-modal, ASR
   summary: 不是端到端 full-duplex 模型，而是模組化 cascade runtime；核心是把 speculative preparation 與 commitment 分離——停頓就先草擬回覆與 TTS，但壓住首個音訊 frame 與有副作用的 tool write，直到 turn 真正確認結束。
   -->
 
@@ -47,6 +47,9 @@
 
       <p>論文：<a href="https://arxiv.org/abs/2612.28911">arXiv:2612.28911</a></p>
       <p>由 Claude 協助整理，數字以原論文為準</p>
+      <!-- BUILD:tags=self -->
+      <p class="tags"><a href="index.html#tag=full-duplex">Full-duplex</a> <a href="index.html#tag=agent">Agent</a> <a href="index.html#tag=tool-use">Tool Use</a> <a href="index.html#tag=tts">TTS</a> <a href="index.html#tag=latency">Latency</a> <a href="index.html#tag=lora">LoRA</a> <a href="index.html#tag=rl">RL</a> <a href="index.html#tag=model-compression">Model Compression</a> <a href="index.html#tag=multi-modal">Multi-modal</a> <a href="index.html#tag=asr">ASR</a></p>
+      <!-- /BUILD -->
       <h2>一句話結論</h2>
       <p>不是端到端 full-duplex 模型，而是模組化 cascade runtime；核心是把 speculative preparation 與 commitment 分離——停頓就先草擬回覆與 TTS，但壓住首個音訊 frame 與有副作用的 tool write，直到 turn 真正確認結束。</p>
       <h2>重點</h2>
